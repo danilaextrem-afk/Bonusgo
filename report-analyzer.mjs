@@ -10,7 +10,7 @@ export function parseCSV(text, delimiter){
   let rows=[],row=[],cell='',quoted=false,closed=false;
   function push(){if(row.length>=MAX_COLS)throw Error('Слишком много колонок (макс. 200).');row.push(cell);cell='';closed=false}
   function line(){push();rows.push(row);row=[];if(rows.length>MAX_ROWS+200)throw Error('Слишком много строк (макс. 50 000).')}
-  for(let i=0;i<text.length;i++){let c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else{quoted=false;closed=true}}else cell+=c;continue}
+  for(let i=0;i<text.length;i++){let c=text[i];if(quoted){if(cell.length>100000)throw Error('Слишком длинная ячейка.');if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else{quoted=false;closed=true}}else cell+=c;continue}
     if(c===delimiter){push();continue}if(c==='\r'||c==='\n'){if(c==='\r'&&text[i+1]==='\n')i++;line();continue}
     if(closed){if(c===' ')continue;throw Error('Некорректные кавычки CSV.')}
     if(c==='"'){if(cell.length)throw Error('Некорректные кавычки CSV.');quoted=true}else cell+=c;
@@ -29,13 +29,13 @@ export function money(value){
   if(whole.length>12)throw Error('Слишком большая сумма');
   return BigInt(sign)*(BigInt(whole)*100n+BigInt(fraction.padEnd(2,'0')));
 }
-export const fields=[['id','ID / заказ'],['type','Тип операции'],['gross','Продажи'],['commission','Комиссия'],['logistics','Логистика'],['storage','Хранение'],['returns','Возвраты'],['other','Прочие удержания'],['payout','К перечислению'],['expected','Ожидаемая сумма'],['actual','Фактическая сумма']];
+export const fields=[['id','ID / заказ'],['type','Тип операции'],['gross','Продажи'],['commission','Комиссия'],['logistics','Логистика'],['storage','Хранение'],['returns','Возвраты'],['other','Прочие удержания'],['payout','К перечислению'],['expected','Ожидаемая сумма'],['actual','Фактическая сумма'],['cost','Себестоимость'],['expenses','Доп. расходы (не учтённые в перечислении)']];
 export function calculate(rows,header,map){
   const monetary=fields.slice(2).filter(([k])=>map[k]>=0), chosen=fields.filter(([k])=>map[k]>=0).map(([k])=>map[k]);
   if(!monetary.length)throw Error('Выберите хотя бы одну денежную колонку.');
   if(new Set(chosen).size!==chosen.length)throw Error('Не назначайте одну колонку нескольким полям.');
   let entries=[],errors=[],totals=Object.fromEntries(monetary.map(([k])=>[k,{sum:0n,count:0}]));
-  const paired=map.expected>=0&&map.actual>=0;let diff=0n,pairs=0;
+  const paired=map.expected>=0&&map.actual>=0;let diff=0n,pairs=0;const profitEnabled=map.payout>=0&&map.cost>=0&&map.expenses>=0;let profit=0n,profitRows=0;
   for(let i=header;i<rows.length;i++){const r=rows[i];if(!r?.some(x=>String(x??'').trim()))continue;const values={};try{
     for(const [k] of monetary)values[k]=money(r[map[k]]);
     if(!monetary.some(([k])=>values[k]!==null))throw Error('Нет денежных значений');
@@ -43,10 +43,12 @@ export function calculate(rows,header,map){
     for(const [k] of monetary){const n=values[k];if(n!==null){totals[k].sum+=n;totals[k].count++}}
     const difference=paired&&values.expected!==null&&values.actual!==null?values.expected-values.actual:null;
     if(difference!==null){diff+=difference;pairs++}
-    entries.push({line:i+1,id:map.id>=0?String(r[map.id]??''):'',type:map.type>=0?String(r[map.type]??''):'',values,difference});
+    const net=profitEnabled&&[values.payout,values.cost,values.expenses].every(n=>n!==null)?values.payout-values.cost-values.expenses:null;
+    if(net!==null){profit+=net;profitRows++;}
+    entries.push({line:i+1,id:map.id>=0?String(r[map.id]??''):'',type:map.type>=0?String(r[map.type]??''):'',values,difference,net});
   }
   if(!entries.length)throw Error('Нет корректных строк для расчёта. Проверьте колонки и формат сумм.');
-  return {entries,errors,totals,diff,pairs,monetary,paired};
+  return {entries,errors,totals,diff,pairs,monetary,paired,profitEnabled,profit,profitRows};
 }
 function amount(n){if(n===null||n===undefined)return '';const abs=n<0n?-n:n;return (n<0n?'-':'')+(abs/100n).toString()+','+(abs%100n).toString().padStart(2,'0')}
 function parseXML(bytes){const doc=new DOMParser().parseFromString(decoder.decode(bytes),'application/xml');if(doc.getElementsByTagName('parsererror').length||doc.doctype)throw Error('Некорректный XML в XLSX.');return doc}
@@ -96,7 +98,7 @@ async function readWorkbook(file){
    }rows.push(Array.from({length:cells.length},(_,i)=>cells[i]??''));
  }return rows}};
 }
-const aliases={id:['номер заказа','id заказа','srid','номер отправления','идентификатор заказа'],type:['тип операции','обоснование для оплаты','вид операции'],gross:['продажи','сумма продажи','выручка'],commission:['комиссия','комиссия маркетплейса'],logistics:['логистика','стоимость логистики'],storage:['хранение'],returns:['возвраты','сумма возврата'],other:['прочие удержания'],payout:['к перечислению продавцу','к перечислению','сумма к перечислению'],expected:['ожидалось','ожидаемая сумма'],actual:['фактически','фактическая сумма']};
+const aliases={id:['номер заказа','id заказа','srid','номер отправления','идентификатор заказа'],type:['тип операции','обоснование для оплаты','вид операции'],gross:['продажи','сумма продажи','выручка'],commission:['комиссия','комиссия маркетплейса'],logistics:['логистика','стоимость логистики'],storage:['хранение'],returns:['возвраты','сумма возврата'],other:['прочие удержания'],payout:['к перечислению продавцу','к перечислению','сумма к перечислению'],expected:['ожидалось','ожидаемая сумма'],actual:['фактически','фактическая сумма'],cost:['себестоимость','себестоимость товара'],expenses:['дополнительные расходы (не учтённые в перечислении)','доп. расходы (не учтённые в перечислении)']};
 function csvCell(value){let s=String(value??'');if(/^\s*[=+@\-\t\r]/.test(s)&&!/^-?\d+(?:[.,]\d+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
 if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id),platform=location.pathname.includes('/ozon/')?'ozon':'wb';$(platform).setAttribute('aria-current','page');$('heading').textContent='Анализ отчёта '+(platform==='wb'?'Wildberries':'Ozon');
@@ -112,6 +114,8 @@ if(typeof document!=='undefined'){
    $('mapping').hidden=false;show('Прочитано строк: '+rows.length+'. Проверьте соответствие колонок и подтвердите валюту.');
  }
  $('file').addEventListener('change',()=>{generation++;rows=[];wb=null;clear();$('sheet').disabled=true;show('Нажмите «Прочитать файл».')});
+ $('paste').addEventListener('input',()=>{generation++;rows=[];wb=null;clear();$('sheet').disabled=true;show('Нажмите «Прочитать таблицу».')});
+ $('loadPaste').addEventListener('click',()=>{generation++;clear();rows=[];wb=null;$('sheet').disabled=true;try{const input=$('paste').value;if(!input.trim())throw Error('Вставьте таблицу с заголовками.');if(new TextEncoder().encode(input).length>MAX_BYTES)throw Error('Таблица превышает 10 МБ.');rows=parseCSV(input);fileName='Вставленная таблица';mapping()}catch(e){show(e.message,true)}});
  $('currency').addEventListener('change',()=>{$('result').hidden=true;result=null});
  $('load').addEventListener('click',async()=>{const token=++generation;clear();rows=[];wb=null;$('sheet').disabled=true;
   const file=$('file').files[0];if(!file)return show('Выберите файл.',true);if(file.size>MAX_BYTES)return show('Файл превышает 10 МБ.',true);
@@ -130,12 +134,12 @@ if(typeof document!=='undefined'){
    const r=calculate(rows,Number($('headerRow').value),map);result=r;$('totals').replaceChildren();$('tbody').replaceChildren();$('thead').replaceChildren();
    const currency=$('currency').value;
    $('provenance').textContent=fileName+' · '+currency+' · строк рассчитано: '+r.entries.length+' · исключено: '+r.errors.length;
-   for(const [k,label] of [...r.monetary,...(r.paired?[['difference','Разница по полным парам']]:[])]){
-      const metric=document.createElement('div');metric.className='card';const caption=document.createElement('span');caption.className='muted';caption.textContent=label;const value=document.createElement('strong');value.className='metric';value.textContent=k==='difference'?(r.pairs?amount(r.diff)+' '+currency:'—'):(r.totals[k].count?amount(r.totals[k].sum)+' '+currency:'—');metric.append(caption,value);$('totals').append(metric);
+   for(const [k,label] of [...r.monetary,...(r.paired?[['difference','Разница по полным парам']]:[]),...(r.profitEnabled?[['profit','Финансовый результат по полным строкам']]:[])]){
+      const metric=document.createElement('div');metric.className='card';const caption=document.createElement('span');caption.className='muted';caption.textContent=label;const value=document.createElement('strong');value.className='metric';value.textContent=k==='profit'?(r.profitRows?amount(r.profit)+' '+currency:'—'):k==='difference'?(r.pairs?amount(r.diff)+' '+currency:'—'):(r.totals[k].count?amount(r.totals[k].sum)+' '+currency:'—');metric.append(caption,value);$('totals').append(metric);
    }
-   $('warnings').textContent=(r.errors.length?'Исключены некорректные строки: '+r.errors.slice(0,15).map(x=>x.line+' ('+x.reason+')').join('; ')+(r.errors.length>15?' …':''):'Все выбранные денежные строки прочитаны.')+(r.paired?' Полных пар: '+r.pairs+'.':'');
-   const heads=['Строка','ID / заказ','Операция',...r.monetary.map(x=>x[1]),...(r.paired?['Разница']:[])];const tr=document.createElement('tr');heads.forEach(h=>{const th=document.createElement('th');th.textContent=h;tr.append(th)});$('thead').append(tr);
-   const getRow=e=>[e.line,e.id,e.type,...r.monetary.map(([k])=>amount(e.values[k])),...(r.paired?[amount(e.difference)]:[])];
+   $('warnings').textContent=(r.errors.length?'Исключены некорректные строки: '+r.errors.slice(0,15).map(x=>x.line+' ('+x.reason+')').join('; ')+(r.errors.length>15?' …':''):'Все выбранные денежные строки прочитаны.')+(r.paired?' Полных пар: '+r.pairs+'.':'')+(r.profitEnabled?' Строк с полными данными для финансового результата: '+r.profitRows+' из '+r.entries.length+'. Сумма относится только к этим строкам.':'');
+   const heads=['Строка','ID / заказ','Операция',...r.monetary.map(x=>x[1]),...(r.paired?['Разница']:[]),...(r.profitEnabled?['Финансовый результат']:[])];const tr=document.createElement('tr');heads.forEach(h=>{const th=document.createElement('th');th.textContent=h;tr.append(th)});$('thead').append(tr);
+   const getRow=e=>[e.line,e.id,e.type,...r.monetary.map(([k])=>amount(e.values[k])),...(r.paired?[amount(e.difference)]:[]),...(r.profitEnabled?[amount(e.net)]:[])];
    for(const e of r.entries.slice(0,200)){const tr=document.createElement('tr');getRow(e).forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});$('tbody').append(tr)}
    result={...r,heads,getRow,currency};$('result').hidden=false;show('Расчёт завершён по вашему документу.');$('result').scrollIntoView({block:'start'});
  }catch(e){result=null;$('result').hidden=true;show(e.message,true)}});

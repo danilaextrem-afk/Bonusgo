@@ -87,6 +87,10 @@ for (const [route, platform] of [['/for-wildberries/', 'wb'], ['/for-ozon/', 'oz
   const page = assets[route][1];
   assets[route][1] = page.replace('</header>', '</header><div style="padding:16px;text-align:center"><a class="primary" href="/reports/' + platform + '/">Загрузить свой CSV/XLSX ↗</a></div>');
 }
+assets['/'][1] = await readFile('report-home.html', 'utf8');
+for (const route of ['/ru/', '/by/']) {
+  assets[route][1] = assets[route][1].replace('</header>', '</header><div style="padding:16px;text-align:center"><a class="primary" href="/reports/wb/">Wildberries — анализ отчёта</a> · <a class="primary" href="/reports/ozon/">Ozon — анализ отчёта</a></div>');
+}
 const { parseCSV, money, calculate } = await import('./report-analyzer.mjs');
 assert.deepEqual(parseCSV('id;gross;payout\n1;"1 000,50";850,25\n2;200,00;190,00'), [['id','gross','payout'],['1','1 000,50','850,25'],['2','200,00','190,00']]);
 assert.equal(money('(1 000,05)'), -100005n);
@@ -96,6 +100,14 @@ assert.equal(calc.entries.length,2);
 assert.equal(calc.errors.length,1);
 assert.equal(calc.diff,1002n);
 assert.equal(calc.pairs,2);
+assert.deepEqual(parseCSV('ID\tПродажи\n1\t12,34'), [['ID','Продажи'],['1','12,34']]);
+const profitTest = calculate([['payout','cost','expenses'],['1000,25','600','50'],['20','','0'],['-100','-60','0']],1,{payout:0,cost:1,expenses:2});
+assert.equal(profitTest.profit,31025n);
+assert.equal(profitTest.profitRows,2);
+assert.equal(profitTest.entries[1].net,null);
+assert.equal(calculate([['payout'],['10']],1,{payout:0}).profitEnabled,false);
+assert(!assets['/'][1].includes('2 847 320'));
+assert(assets['/'][1].includes('/reports/wb/') && assets['/'][1].includes('/reports/ozon/'));
 await writeFile('worker.mjs', prefix + JSON.stringify(assets) + ';' + source.slice(lineEnd));
 const { default: worker } = await import('./worker.mjs');
 for (const route of ['/', '/demo/', '/for-wildberries/', '/for-ozon/', '/privacy/', '/terms/', '/tools/margin/', '/reports/wb/', '/reports/ozon/']) {
