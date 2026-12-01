@@ -27,7 +27,7 @@ export function money(value){
   if(!/^[+-]?\d+(?:[.,]\d{1,2})?$/.test(s))throw Error('Некорректная денежная сумма');
   let sign=negative||s.startsWith('-')?-1:1;s=s.replace(/^[+-]/,'');let [whole,fraction='']=s.split(/[.,]/);
   if(whole.length>12)throw Error('Слишком большая сумма');
-  return sign*(BigInt(whole)*100n+BigInt(fraction.padEnd(2,'0')));
+  return BigInt(sign)*(BigInt(whole)*100n+BigInt(fraction.padEnd(2,'0')));
 }
 export const fields=[['id','ID / заказ'],['type','Тип операции'],['gross','Продажи'],['commission','Комиссия'],['logistics','Логистика'],['storage','Хранение'],['returns','Возвраты'],['other','Прочие удержания'],['payout','К перечислению'],['expected','Ожидаемая сумма'],['actual','Фактическая сумма']];
 export function calculate(rows,header,map){
