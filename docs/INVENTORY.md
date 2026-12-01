@@ -1,0 +1,3 @@
+# Inventory — initial implementation
+
+Manual single warehouse and single store totals per SKU and company. OWNER/MANAGER only; validated nonnegative quantities, unique SKU per company, optimistic revision guards against lost updates. Migration 0006 is required. No external connector or saved provider key yet: select the real provider and confirm its API, credential scope, storage encryption, and synchronisation semantics first. No payments, personal data localisation or legal approval changes. Public legal copy already has the banner removed in main; E2E checks guard against regression, but published Render revision must be verified independently.

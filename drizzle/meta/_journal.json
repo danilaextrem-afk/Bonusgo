@@ -50,6 +50,13 @@
       "when": 1795118181827,
       "tag": "0006_platega_checkout_idempotency",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796126400000,
+      "tag": "0007_inventory",
+      "breakpoints": true
     }
   ]
 }
