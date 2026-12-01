@@ -53,6 +53,7 @@ export default function RootPage() {
       <footer className="border-t border-line">
         <div className="container-x flex flex-wrap gap-x-6 gap-y-2 py-6 text-xs text-muted">
           <span>© {new Date().getFullYear()} QRonus</span>
+          <span data-provider-verification="platega">Код проверки: verplatega</span>
           <Link href="/ru/politika-konfidencialnosti" className="inline-flex min-h-10 items-center hover:text-neon">Политика конфиденциальности</Link>
           <Link href="/ru/usloviya" className="inline-flex min-h-10 items-center hover:text-neon">Условия</Link>
           <Link href="/ru/cookies" className="inline-flex min-h-10 items-center hover:text-neon">Cookies</Link>

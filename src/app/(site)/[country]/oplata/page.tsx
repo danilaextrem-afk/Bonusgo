@@ -54,11 +54,12 @@ export default async function Page({ params }: { params: Promise<{ country: stri
           </section>
           <section className="card space-y-3">
             <h2 className="font-semibold">Исполнитель</h2>
-            {operator && taxId && address ? (
+            {operator && taxId ? (
               <dl className="space-y-1 text-sm text-muted">
                 <div><dt className="sr-only">Имя или наименование</dt><dd>{operator}</dd></div>
                 <div><dt className="inline">ИНН </dt><dd className="inline">{taxId}</dd></div>
-                <div><dt className="sr-only">Адрес</dt><dd>{address}</dd></div>
+                {address && <div><dt className="sr-only">Адрес</dt><dd>{address}</dd></div>}
+                <div><dt className="inline">Статус: </dt><dd className="inline">самозанятый (НПД, РФ)</dd></div>
               </dl>
             ) : <p className="text-sm text-muted">Реквизиты для этого региона пока не опубликованы.</p>}
             <Link href={`${base}/kontakty`} className={link}>Контакты QRonus</Link>
