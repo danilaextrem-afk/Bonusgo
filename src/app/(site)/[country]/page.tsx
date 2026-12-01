@@ -59,7 +59,7 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={cta} className="btn-primary !px-6 !py-3.5 text-base">Создать карту бесплатно</Link>
-              <Link href={`${b}/demo`} className="btn-ghost !px-6 !py-3.5 text-base">Посмотреть демо</Link>
+              <Link href={`${b}/demo`} className="btn-ghost !px-6 !py-3.5 text-base">Посмотреть пример</Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
               {["Бесплатный тариф", "Клиенту не нужно приложение", "Для малого бизнеса"].map((t) => (
@@ -132,7 +132,7 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
           </ul>
           <div className="mx-auto w-full max-w-sm">
             <CardMockup name="Барбершоп «Борода»" accent="#4cc9f0" total={6} filled={4} icon="scissors" reward="5-я стрижка со скидкой" />
-            <p className="mt-3 text-center text-xs text-muted">Демонстрационная карта</p>
+            <p className="mt-3 text-center text-xs text-muted">Пример бонусной карты</p>
           </div>
         </div>
       </Section>

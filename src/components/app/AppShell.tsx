@@ -11,6 +11,7 @@ const ALL: NavItem[] = [
   { href: "/app/customers", label: "Клиенты", icon: "☺" },
   { href: "/app/qr", label: "QR", icon: "▦" },
   { href: "/app/venues", label: "Заведения", icon: "⌂" },
+  { href: "/app/inventory", label: "Товары и остатки", icon: "▤" },
   { href: "/app/programs", label: "Программы", icon: "★" },
   { href: "/app/analytics", label: "Аналитика", icon: "▥" },
   { href: "/app/staff", label: "Сотрудники", icon: "☷" },
