@@ -75,9 +75,30 @@ for (const [route, value] of Object.entries(assets)) {
 assert(assets['/for-wildberries/'] && assets['/for-ozon/']);
 assert(assets['/'][1].includes('Выберите маркетплейс'));
 assert(assets['/demo/'][1].includes('вымышлены'), 'Synthetic data disclosure must remain');
+const analyzerHtml = await readFile('report-analyzer.html', 'utf8');
+const analyzerJS = await readFile('report-analyzer.mjs', 'utf8');
+for (const route of ['/reports/wb/', '/reports/ozon/']) assets[route] = ['text/html; charset=utf-8', analyzerHtml];
+assets['/report-analyzer.mjs'] = ['text/javascript; charset=utf-8', analyzerJS];
+assets['/'][1] = assets['/'][1].replace('Сейчас доступны справочные материалы и примеры расчётов. Регистрация, загрузка реальных отчётов и оплата будут доступны после завершения проверки безопасности.', 'Загрузите собственный CSV/XLSX: анализ выполняется в вашем браузере, без передачи файлов серверу. Облачные кабинеты и оплата пока недоступны.')
+  .replace('Посмотрите пример расчёта без подключения API. Загрузка собственных файлов пока недоступна.', 'Загрузите свой CSV или XLSX для локального анализа без подключения API.')
+  .replace('href="/for-wildberries/">Wildberries — работа с отчётами', 'href="/reports/wb/">Wildberries — загрузить отчёт')
+  .replace('href="/for-ozon/">Ozon — работа с отчётами', 'href="/reports/ozon/">Ozon — загрузить отчёт');
+for (const [route, platform] of [['/for-wildberries/', 'wb'], ['/for-ozon/', 'ozon']]) {
+  const page = assets[route][1];
+  assets[route][1] = page.replace('</header>', '</header><div style="padding:16px;text-align:center"><a class="primary" href="/reports/' + platform + '/">Загрузить свой CSV/XLSX ↗</a></div>');
+}
+const { parseCSV, money, calculate } = await import('./report-analyzer.mjs');
+assert.deepEqual(parseCSV('id;gross;payout\n1;"1 000,50";850,25\n2;200,00;190,00'), [['id','gross','payout'],['1','1 000,50','850,25'],['2','200,00','190,00']]);
+assert.equal(money('(1 000,05)'), -100005n);
+assert.throws(() => money('12,345'));
+const calc = calculate([['id','expected','actual'],['A','100,01','99,99'],['B','200','190'],['C','bad','10']],1,{id:0,expected:1,actual:2});
+assert.equal(calc.entries.length,2);
+assert.equal(calc.errors.length,1);
+assert.equal(calc.diff,1002n);
+assert.equal(calc.pairs,2);
 await writeFile('worker.mjs', prefix + JSON.stringify(assets) + ';' + source.slice(lineEnd));
 const { default: worker } = await import('./worker.mjs');
-for (const route of ['/', '/demo/', '/for-wildberries/', '/for-ozon/', '/privacy/', '/terms/', '/tools/margin/']) {
+for (const route of ['/', '/demo/', '/for-wildberries/', '/for-ozon/', '/privacy/', '/terms/', '/tools/margin/', '/reports/wb/', '/reports/ozon/']) {
   const result = await worker.fetch(new Request('https://sellerguard.invalid' + route), {});
   assert.equal(result.status, 200, route);
   assert((await result.text()).includes('SELLERGUARD'), route);
