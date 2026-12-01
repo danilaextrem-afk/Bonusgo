@@ -19,7 +19,7 @@ const NAV = [
   { path: "/tarify", label: "Тарифы" },
   { path: "/instrumenty", label: "Инструменты" },
   { path: "/baza-znaniy", label: "База знаний" },
-  { path: "/demo", label: "Демо" },
+  { path: "/demo", label: "Пример карты" },
 ];
 
 export function Header({ country, shared, staticPaths }: { country: CP; shared: string[]; staticPaths: string[] }) {
