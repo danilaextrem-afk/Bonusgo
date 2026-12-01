@@ -75,3 +75,14 @@ test("public legal pages have no editorial draft banner", async ({ page }) => {
   await page.goto("/ru/politika-konfidencialnosti");
   await expect(page.locator("main")).toContainText("Демонстрационный режим");
 });
+
+
+test("interactive example buttons are functional", async ({ page }) => {
+  await page.goto("/ru/demo");
+  await page.getByRole("button", { name: "Подтвердить начисление" }).click();
+  await expect(page.getByRole("status")).toContainText("штамп 3 из 6");
+  await page.getByRole("button", { name: "Попробовать использовать старый QR" }).click();
+  await expect(page.getByRole("status")).toContainText("Отклонено");
+  await page.getByRole("button", { name: "Сбросить пример" }).click();
+  await expect(page.getByRole("status")).toContainText("Пример сброшен");
+});
