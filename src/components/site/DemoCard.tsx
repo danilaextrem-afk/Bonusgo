@@ -48,7 +48,7 @@ export function DemoCard() {
     setStamps(2);
     setUsedSeed(null);
     setQrSeed(1);
-    setMsg({ tone: "info", text: "Демо сброшено." });
+    setMsg({ tone: "info", text: "Пример сброшен." });
   };
 
   const toneCls = msg.tone === "ok" ? "border-neon/40 bg-neon/10 text-neon" : msg.tone === "bad" ? "border-danger/50 bg-danger/10 text-danger" : "border-line bg-surface-2 text-muted";
@@ -56,7 +56,7 @@ export function DemoCard() {
   return (
     <div>
       <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-warn/40 bg-warn/10 px-3 py-1 text-xs font-semibold text-warn">
-        ДЕМО · данные не сохраняются и не отправляются на сервер
+        Интерактивный пример · данные не сохраняются и не отправляются на сервер
       </p>
       <div className="grid gap-5 lg:grid-cols-2">
         <section aria-labelledby="demo-client" className="card">
@@ -98,7 +98,7 @@ export function DemoCard() {
               Попробовать использовать старый QR
             </button>
             <button type="button" className="min-h-10 text-left text-sm text-muted underline underline-offset-4 hover:text-neon" onClick={reset}>
-              Сбросить демо
+              Сбросить пример
             </button>
           </div>
           <div role="status" aria-live="polite" className={`mt-5 rounded-xl border px-4 py-3 text-sm ${toneCls}`}>
