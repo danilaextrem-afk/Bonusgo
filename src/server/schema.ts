@@ -1,5 +1,6 @@
 // QRonus data model (Drizzle). Every business-owned row carries companyId for tenant isolation.
-import { pgTable, pgEnum, text, integer, boolean, timestamp, jsonb, serial, uniqueIndex, index } from "drizzle-orm/pg-core";
+import { pgTable, pgEnum, text, integer, boolean, timestamp, jsonb, serial, uniqueIndex, index, check } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import { createId } from "./id";
 
 export const country = pgEnum("country", ["RU", "BY"]);
@@ -247,3 +248,17 @@ export const analyticsEvents = pgTable("analytics_events", {
   companyId: text("company_id"),
   createdAt: created(),
 }, (t) => [index("analytics_type_created").on(t.type, t.createdAt)]);
+
+export const inventory = pgTable("inventory", {
+  id: id(),
+  companyId: text("company_id").notNull().references(() => companies.id, { onDelete: "cascade" }),
+  sku: text("sku").notNull(),
+  name: text("name").notNull(),
+  warehouse: integer("warehouse").notNull().default(0),
+  store: integer("store").notNull().default(0),
+  revision: integer("revision").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("inventory_company_sku").on(t.companyId, t.sku),
+  check("inventory_nonnegative", sql`${t.warehouse} >= 0 AND ${t.store} >= 0`),
+]);
