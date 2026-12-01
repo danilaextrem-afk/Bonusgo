@@ -66,3 +66,12 @@ test.describe("technical SEO", () => {
     await expect(page.locator("main")).toContainText("%");
   });
 });
+
+test("public legal pages have no editorial draft banner", async ({ page }) => {
+  for (const route of ["/ru/politika-konfidencialnosti", "/by/politika-konfidencialnosti", "/ru/usloviya", "/by/usloviya", "/ru/soglasie", "/ru/cookies"]) {
+    expect((await page.goto(route))?.status(), route).toBe(200);
+    await expect(page.locator("main")).not.toContainText(/Черновик\.\s*Требует проверки юристом/i);
+  }
+  await page.goto("/ru/politika-konfidencialnosti");
+  await expect(page.locator("main")).toContainText("Демонстрационный режим");
+});
