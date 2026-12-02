@@ -99,6 +99,31 @@ assets['/terms/'] = ['text/html; charset=utf-8', legalPage('Условия ис�
 for (const route of ['/ru/', '/by/']) {
   assets[route][1] = assets[route][1].replace('</header>', '</header><div style="padding:16px;text-align:center"><a class="primary" href="/reports/wb/">Wildberries — анализ отчёта</a> · <a class="primary" href="/reports/ozon/">Ozon — анализ отчёта</a></div>');
 }
+
+const legalFields = { OWNER_NAME: owner || 'не указан', OWNER_TAX_ID: taxId || 'не указан', OWNER_EMAIL: ownerEmail || 'не указан', PRIVACY_EMAIL: ownerEmail || 'не указан' };
+function templateHtml(md) {
+  return md.replace(/^# [^\n]*\n/, '').replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => legalFields[key] || 'не указан').split(/\r?\n/).map(line => {
+    if (!line.trim()) return '';
+    if (line.startsWith('## ')) return '<h2>' + escapeLegal(line.slice(3)) + '</h2>';
+    const value = escapeLegal(line).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    return '<p>' + (value.startsWith('- ') ? '• ' + value.slice(2) : value) + '</p>';
+  }).join('\n');
+}
+for (const [route, kind, title] of [['/privacy/', 'privacy', 'Политика конфиденциальности'], ['/terms/', 'terms', 'Пользовательское соглашение']]) {
+  const prior = assets[route][1];
+  const body = templateHtml(await readFile('platega-' + kind + '.md', 'utf8'));
+  const note = '<hr><h2>Дополнительная информация SellerGuard</h2><p>Обязательные права по применимому законодательству сохраняются. Ниже описаны действующие ограничения и фактическая работа сервиса; платные услуги пока не подключены.</p>';
+  assets[route][1] = prior.replace(/<title>[^<]+<\/title>/, '<title>' + title + ' — SELLERGUARD</title>').replace(/<h1>[^<]+<\/h1>/, '<h1>' + title + '</h1>' + body + note);
+  assert(assets[route][1].includes('02.12.2026'));
+}
+const infoLinks = '<nav aria-label="Инфо и документы" style="padding:16px;text-align:center"><strong>Инфо</strong> · <a href="/privacy/">Политика конфиденциальности</a> · <a href="/terms/">Пользовательское соглашение</a></nav>';
+for (const [route, value] of Object.entries(assets)) {
+  if (value[0].includes('text/html') && value[1].includes('</body>')) {
+    value[1] = value[1].replace('</body>', infoLinks + '</body>');
+  }
+}
+for (const route of ['/', '/reports/wb/', '/reports/ozon/']) assert(assets[route][1].includes('Инфо и документы'));
+
 const { parseCSV, money, calculate } = await import('./report-analyzer.mjs');
 assert.deepEqual(parseCSV('id;gross;payout\n1;"1 000,50";850,25\n2;200,00;190,00'), [['id','gross','payout'],['1','1 000,50','850,25'],['2','200,00','190,00']]);
 assert.equal(money('(1 000,05)'), -100005n);
