@@ -7,7 +7,7 @@ import { renderMarkdown } from "@/components/site/markdown";
 import { parseCountry } from "@/components/site/site-data";
 import { buildMetadata } from "@/lib/seo";
 
-const TITLE = "Условия использования";
+const TITLE = "Пользовательское соглашение";
 
 export async function generateMetadata({ params }: { params: Promise<{ country: string }> }): Promise<Metadata> {
   const c = parseCountry((await params).country);
