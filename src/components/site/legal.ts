@@ -52,7 +52,18 @@ export async function loadLegal(kind: LegalKind, country: CP): Promise<string | 
   for (const name of fileFor(kind, country)) {
     try {
       const raw = await fs.readFile(path.join(process.cwd(), "src", "content", "legal", name), "utf8");
-      if (raw.trim()) return resolveLegalLinks(fillPlaceholders(raw.replace(/^\s*#\s+[^\n]*\n/, "")), country);
+      if (raw.trim()) {
+        const original = raw.replace(/^\s*#\s+[^\n]*\n/, "");
+        if (kind === "privacy" || kind === "terms") {
+          const template = await fs.readFile(path.join(process.cwd(), "src", "content", "legal", `platega-${kind}.md`), "utf8");
+          const body = template.replace(/^\s*#\s+[^\n]*\n/, "");
+          const notice = kind === "terms"
+            ? "Обязательные права по применимому законодательству, ранее опубликованные условия возврата и условия действующих договоров сохраняются. Реальные платежи на проверочном стенде не принимаются."
+            : "Ниже приведены дополнительные сведения о фактической обработке данных, правах субъектов и действующих ограничениях проверочного стенда. Они применяются вместе с шаблоном выше; обязательные требования законодательства имеют приоритет.";
+          return resolveLegalLinks(fillPlaceholders(body + "\n\n---\n\n## Дополнительные условия QRonus\n\n" + notice + "\n\n" + original), country);
+        }
+        return resolveLegalLinks(fillPlaceholders(original), country);
+      }
     } catch {
       /* try next */
     }
