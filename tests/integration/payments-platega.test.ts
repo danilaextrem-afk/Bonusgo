@@ -5,6 +5,7 @@ vi.mock("@/server/audit", () => ({ audit: vi.fn(async () => {}) }));
 vi.mock("@/server/loyalty/service", () => ({ confirmReferral: vi.fn(async () => {}) }));
 
 import { db, schema } from "@/server/db";
+import { createId } from "@/server/id";
 import { createPaymentOrder, getPaymentDiagnostics } from "@/server/payments/service";
 import { POST as callback } from "@/app/api/payments/platega/callback/route";
 
@@ -13,7 +14,7 @@ const fetchMock = vi.fn();
 const MID = "11111111-1111-1111-1111-111111111111";
 const SECRET = "platega-secret";
 const TRANSACTION_ID = "22222222-2222-4222-8222-222222222222";
-const PAYER = { id: "33333333-3333-4333-8333-333333333333", email: "merchant@example.test" };
+const PAYER = { id: createId(), email: "merchant@example.test" };
 
 beforeEach(async () => {
   await clean();
@@ -57,7 +58,7 @@ async function checkout() {
 }
 
 describe("Platega", () => {
-  it("creates an SBP transaction with provider-generated UUID, buyer email and return URLs", async () => {
+  it("creates an SBP transaction with provider-generated UUID, app-generated buyer ID, email and return URLs", async () => {
     const { o, p } = await checkout();
     expect(o.redirectUrl).toBe("https://pay.platega.io/?qrsbp=1");
     expect(p).toMatchObject({ provider: "platega", amountMinor: 990_00, testMode: false });
