@@ -134,6 +134,27 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               })}
             </tbody>
           </table>
+          <div className="space-y-2 border-t border-line pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-semibold">Платега: готовность к боевой оплате</span>
+              <Flag on={diag.platega.ready} onLabel="готова по настройкам" offLabel="не готова" />
+            </div>
+            {([
+              ["merchantCredentials", "Ключи мерчанта заданы"],
+              ["liveEnabled", "Боевой режим разрешён"],
+              ["paymentTestModeOff", "Тестовые платежи отключены"],
+              ["demoModeOff", "Демонстрационный режим отключён"],
+              ["supportContact", "Контакт поддержки задан"],
+              ["ownerDetails", "Реквизиты оператора заданы"],
+            ] as const).map(([key, label]) => (
+              <div key={key} className="flex justify-between gap-2">
+                <span>{label}</span>
+                <Flag on={diag.platega.checks[key]} onLabel="да" offLabel="нет" />
+              </div>
+            ))}
+            <p>Подтверждённые боевые оплаты Платеги (без возврата): <strong>{diag.platega.confirmedLivePayments}</strong></p>
+            <p className="text-xs text-muted">Проверка настроек не подтверждает одобрение мерчанта или доступность провайдера. Ключи и личные данные не отображаются.</p>
+          </div>
           <div>
             <div className="mb-2 text-xs text-muted">Платежи по статусам</div>
             {statusEntries.length === 0 ? (
