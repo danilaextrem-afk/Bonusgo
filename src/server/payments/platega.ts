@@ -7,14 +7,14 @@ import { plategaReadiness } from "./platega-readiness";
 import { parsePlategaCheckoutResponse, parsePlategaCheckoutUrl } from "./platega-response";
 
 /**
- * Platega.io, RUB: https://docs.platega.io/ (checked 2026-11-19).
+ * Platega, RUB: https://docs.platega.com/ (checked 2026-12-04).
  * Create: POST /transaction/process WITHOUT id; provider generates transactionId.
  * Callback is only a hint; the status is always re-read from Platega before fulfilment.
  * Live activation requires an explicit environment flag and verified merchant setup.
  * Current approved merchant method: 2 = СБП (QR НСПК).
  */
 // Credentials must never be sent to a configurable/third-party hostname.
-const BASE = "https://app.platega.io";
+const BASE = "https://api.eu.payplatform.cc";
 export const PLATEGA_MAX_MINOR = 10_000_00;
 const ALLOWED_METHODS = new Set([2]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -56,6 +56,7 @@ export const platega: PaymentProvider = {
     const res = await fetch(`${BASE}/transaction/process`, {
       method: "POST",
       headers: headers(),
+      redirect: "error",
       body: JSON.stringify({
         paymentMethod: method(),
         paymentDetails: { amount: Number(formatMajor(payment.amountMinor)), currency: payment.currency },
@@ -90,7 +91,7 @@ export async function verifyPlategaTransaction(transactionId: string): Promise<V
   if (!UUID.test(transactionId) || !plategaConfigured()) return null;
   const [p] = await db.select().from(schema.payments).where(eq(schema.payments.providerRef, transactionId)).limit(1);
   if (!p || p.provider !== "platega") return null;
-  const res = await fetch(`${BASE}/transaction/${encodeURIComponent(transactionId)}`, { headers: headers(), signal: AbortSignal.timeout(15_000) });
+  const res = await fetch(`${BASE}/transaction/${encodeURIComponent(transactionId)}`, { headers: headers(), redirect: "error", signal: AbortSignal.timeout(15_000) });
   if (!res.ok) throw new Error(`Platega status HTTP ${res.status}`);
   const tx = (await res.json()) as PlategaTx;
   if (tx.id !== transactionId) return null;
