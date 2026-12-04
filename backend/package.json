@@ -1,0 +1,26 @@
+{
+  "name": "sellerguard",
+  "version": "1.80.0-beta.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server.js",
+    "test": "node --test tests/*.test.js",
+    "build:showcase": "node scripts/build-static-showcase.mjs",
+    "audit:yandex": "node scripts/verify-yandex-static.mjs",
+    "audit:links": "node scripts/audit-static-links.mjs",
+    "prepare:yandex": "npm run build:showcase && npm run audit:yandex && npm run audit:links && npm run audit:preview-seo",
+    "audit:headers": "node scripts/security-headers.mjs --check",
+    "check:ydb": "node scripts/check-ydb.mjs",
+    "audit:accessibility": "node scripts/audit-static-accessibility.mjs",
+    "smoke:http": "node scripts/smoke-static-http.mjs",
+    "pretest": "npm run build:showcase",
+    "e2e:browser": "node scripts/browser-e2e.mjs",
+    "audit:preview-seo": "node scripts/audit-preview-seo.mjs",
+    "audit:report-migration": "node scripts/audit-report-fingerprints.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {openSqliteStorage} from '../storage/sqlite.mjs';
+import {auditReportFingerprints} from '../scripts/audit-report-fingerprints.mjs';
+const fixture=async fn=>{const dir=await mkdtemp(path.join(tmpdir(),'sg-preflight-'));try{await fn(path.join(dir,'db.sqlite'));}finally{await rm(dir,{recursive:true,force:true});}};
+const seed=db=>{db.prepare('INSERT INTO users(id,email,pass,created) VALUES(?,?,?,?)').run('u','u@test.invalid','x','now');db.prepare('INSERT INTO organizations(id,user_id,name,country,created) VALUES(?,?,?,?,?)').run('o','u','test','RU','now');};
+const insert=(db,id,fp)=>db.prepare('INSERT INTO reports(id,org_id,platform,filename,summary,entries,issues,created,fingerprint) VALUES(?,?,?,?,?,?,?,?,?)').run(id,'o','wb','a','{}','[]','[]','now',fp);
+test('read-only preflight reports clean database without mutation',()=>fixture(async p=>{const db=await openSqliteStorage(p);seed(db);insert(db,'a','x');db.close();assert.deepEqual(auditReportFingerprints(p),{total:1,missingFingerprints:0,duplicateGroups:0,ready:true});}));
+test('preflight detects legacy duplicate groups without exposing values',()=>fixture(async p=>{const db=await openSqliteStorage(p);seed(db);db.exec('DROP INDEX ux_reports_org_fingerprint');insert(db,'a','secret-fp');insert(db,'b','secret-fp');insert(db,'c',null);db.close();const result=auditReportFingerprints(p);assert.deepEqual(result,{total:3,missingFingerprints:1,duplicateGroups:1,ready:false});assert.equal(JSON.stringify(result).includes('secret'),false);}));
+test('CLI fails closed for duplicate groups with exit code 2',()=>fixture(async p=>{const db=await openSqliteStorage(p);seed(db);db.exec('DROP INDEX ux_reports_org_fingerprint');insert(db,'a','x');insert(db,'b','x');db.close();const r=spawnSync(process.execPath,['scripts/audit-report-fingerprints.mjs',p],{encoding:'utf8'});assert.equal(r.status,2);assert.equal(JSON.parse(r.stdout).duplicateGroups,1);}));
+test('CLI refuses absent path without creating database',()=>{const r=spawnSync(process.execPath,['scripts/audit-report-fingerprints.mjs'],{encoding:'utf8'});assert.equal(r.status,1);assert.match(r.stderr,/Usage/);});

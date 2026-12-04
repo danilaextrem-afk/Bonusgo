@@ -1,0 +1,20 @@
+import test,{after} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {spawn} from 'node:child_process';
+import net from 'node:net';
+import os from 'node:os';
+import path from 'node:path';
+const dir=await mkdtemp(path.join(os.tmpdir(),'sg-prod-origin-'));
+const port=await new Promise((resolve,reject)=>{const s=net.createServer();s.once('error',reject);s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p));});});
+const base=`http://127.0.0.1:${port}`;
+const child=spawn(process.execPath,['server.js'],{cwd:path.resolve(import.meta.dirname,'..'),env:{...process.env,NODE_ENV:'production',ENABLE_PRIVATE_BETA:'1',PUBLIC_URL:'https://sellerguard.example',PORT:String(port),DB_PATH:path.join(dir,'test.sqlite')},stdio:'ignore'});
+after(async()=>{child.kill();await new Promise(resolve=>{if(child.exitCode!==null||child.signalCode!==null)return resolve();child.once('exit',resolve);setTimeout(resolve,1500).unref();});await rm(dir,{recursive:true,force:true});});
+async function ready(){for(let i=0;i<90;i++){try{const r=await fetch(base+'/health');if(r.ok)return;}catch{}await new Promise(r=>setTimeout(r,60));}throw Error('production server did not start');}
+await ready();
+const post=(headers={})=>fetch(base+'/api/auth/login',{method:'POST',headers:{'content-type':'application/json',...headers},body:'{}'});
+test('production refuses localhost Origin even when Host is localhost',async()=>{const r=await post({origin:base});assert.equal(r.status,403);assert.match(r.headers.get('cache-control'),/no-store/);});
+test('production refuses hostile Origin despite forged Host',async()=>{const r=await post({origin:'https://attacker.invalid',host:'sellerguard.example'});assert.equal(r.status,403);});
+test('production accepts configured public Origin and reaches auth validation',async()=>{const r=await post({origin:'https://sellerguard.example'});assert.equal(r.status,401);});
+test('production rejects cookie-bearing mutation without Origin',async()=>{const r=await post({cookie:'sg_session='+('a'.repeat(64))});assert.equal(r.status,403);});
+test('production rejects cross-site fetch metadata even with trusted Origin',async()=>{const r=await post({origin:'https://sellerguard.example','sec-fetch-site':'cross-site'});assert.equal(r.status,403);});

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {createSqliteRepository} from '../storage/sqlite-repository.mjs';
+const a='aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa',b='bbbbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb',r='cccccccc-cccc-4ccc-cccc-cccccccccccc';
+function fixture(){const db=new DatabaseSync(':memory:');db.exec('CREATE TABLE organizations(id TEXT,user_id TEXT,name TEXT,country TEXT,created TEXT); CREATE TABLE reports(id TEXT,org_id TEXT,platform TEXT,filename TEXT,mode TEXT,currency TEXT,summary TEXT,created TEXT)');db.prepare('INSERT INTO organizations VALUES(?,?,?,?,?)').run(a,'owner-a','A','RU','2026');db.prepare('INSERT INTO organizations VALUES(?,?,?,?,?)').run(b,'owner-b','B','BY','2026');db.prepare('INSERT INTO reports VALUES(?,?,?,?,?,?,?,?)').run(r,b,'ozon','demo.csv','marketplace','RUB','{}','2026');return {db,repo:createSqliteRepository(db)}}
+test('repository denies cross-owner organization access',()=>{const {db,repo}=fixture();assert.equal(repo.organization('owner-a',b),null);assert.equal(repo.organization('owner-b',b).id,b);db.close()});
+test('repository denies cross-owner report access even with known IDs',()=>{const {db,repo}=fixture();assert.equal(repo.report('owner-a',b,r),null);assert.equal(repo.report('owner-b',a,r),null);assert.equal(repo.report('owner-b',b,r).id,r);db.close()});
+test('repository filters organization and report lists by owner',()=>{const {db,repo}=fixture();assert.deepEqual(repo.organizations('owner-a').map(x=>x.id),[a]);assert.equal(repo.organizationCount('owner-a'),1);assert.deepEqual(repo.reports('owner-a',b),[]);assert.deepEqual(repo.reports('owner-b',b).map(x=>x.id),[r]);db.close()});
+test('repository rejects invalid IDs and user identifiers',()=>{const {db,repo}=fixture();assert.equal(repo.organization('',a),null);assert.equal(repo.report('owner-b',b,r+' OR 1=1'),null);assert.deepEqual(repo.reports('owner-b',{}),[]);assert.equal(repo.organizationCount(null),0);db.close()});
+test('repository validates database and clamps report limit',()=>{assert.throws(()=>createSqliteRepository(null),TypeError);const {db,repo}=fixture();assert.equal(repo.reports('owner-b',b,999).length,1);db.close()});

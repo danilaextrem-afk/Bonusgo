@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {createSqliteRepository} from '../storage/sqlite-repository.mjs';
+const oa='aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa',ob='bbbbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb',ra='cccccccc-cccc-4ccc-cccc-cccccccccccc',rb='dddddddd-dddd-4ddd-dddd-dddddddddddd';
+function fixture(){const db=new DatabaseSync(':memory:');db.exec('CREATE TABLE organizations(id TEXT,user_id TEXT); CREATE TABLE reports(id TEXT,org_id TEXT,created TEXT); CREATE TABLE report_reviews(report_id TEXT,org_id TEXT,line INTEGER,state TEXT,note TEXT); CREATE TABLE report_review_history(id INTEGER PRIMARY KEY,report_id TEXT,org_id TEXT,line INTEGER,state TEXT,note TEXT,user_id TEXT,changed TEXT)');for(const [o,u,r] of [[oa,'alice',ra],[ob,'bob',rb]]){db.prepare('INSERT INTO organizations VALUES(?,?)').run(o,u);db.prepare('INSERT INTO reports VALUES(?,?,?)').run(r,o,'2026');db.prepare('INSERT INTO report_reviews VALUES(?,?,?,?,?)').run(r,o,1,'open',u);db.prepare('INSERT INTO report_review_history(report_id,org_id,line,state,note,user_id,changed) VALUES(?,?,?,?,?,?,?)').run(r,o,1,'open',u,u,'2026');}return {db,repo:createSqliteRepository(db)}}
+test('account reports are tenant scoped',()=>{const {db,repo}=fixture();assert.deepEqual(repo.accountReports('alice').map(x=>x.id),[ra]);assert.deepEqual(repo.accountReports('bob').map(x=>x.id),[rb]);db.close()});
+test('account review history is tenant scoped',()=>{const {db,repo}=fixture();assert.deepEqual(repo.accountReviewHistory('alice').map(x=>x.report_id),[ra]);db.close()});
+test('forged history user id cannot leak across organizations',()=>{const {db,repo}=fixture();db.prepare('UPDATE report_review_history SET user_id=? WHERE report_id=?').run('alice',rb);assert.deepEqual(repo.accountReviewHistory('alice').map(x=>x.report_id),[ra]);db.close()});
+test('export review read denies cross tenant and invalid ids',()=>{const {db,repo}=fixture();assert.deepEqual(repo.exportReviews('alice',ob,rb),[]);assert.deepEqual(repo.exportReviews('alice',oa,ra).map(x=>x.note),['alice']);assert.deepEqual(repo.exportReviews('',oa,ra),[]);db.close()});
+test('export account reads reject absent user',()=>{const {db,repo}=fixture();assert.deepEqual(repo.accountReports(''),[]);assert.deepEqual(repo.accountReviewHistory(null),[]);db.close()});

@@ -1,0 +1,13 @@
+{
+  "scope": "reference-only; not deployed",
+  "securityHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Strict-Transport-Security": "max-age=31536000"
+  },
+  "cspDelivery": "per-page CSP meta already in HTML; frame-ancestors requires an HTTP header at the actual HTTPS proxy",
+  "deploymentGate": "verify HTTPS proxy configuration and page-specific CSP before publishing"
+}

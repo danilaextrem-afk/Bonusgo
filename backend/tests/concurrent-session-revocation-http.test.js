@@ -1,0 +1,30 @@
+import test,{after} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm} from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+const dir=await mkdtemp(path.join(os.tmpdir(),'sg-concurrent-revoke-'));
+process.env.DB_PATH=path.join(dir,'test.sqlite');process.env.NODE_ENV='test';
+const {server,db}=await import('../server.js');
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const base=`http://127.0.0.1:${server.address().port}`;
+after(async()=>{await new Promise(resolve=>server.close(resolve));db.close();await rm(dir,{recursive:true,force:true});});
+async function request(route,method='GET',cookie='',body){const r=await fetch(base+route,{method,headers:{...(cookie?{cookie}:{}),...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});return {status:r.status,cookie:r.headers.get('set-cookie'),data:await r.json()};}
+const email='concurrent-revoke@example.test',password='Secure_pass_2026!';
+test('concurrent revocation is idempotent, invalidates other devices and preserves current device',async()=>{
+ assert.equal((await request('/api/auth/register','POST','',{email,password})).status,201);
+ const sessions=await Promise.all(Array.from({length:4},()=>request('/api/auth/login','POST','',{email,password})));
+ assert.ok(sessions.every(r=>r.status===200));
+ const cookies=sessions.map(r=>r.cookie.split(';')[0]);
+ assert.equal(new Set(cookies).size,4);
+ const revocations=await Promise.all(Array.from({length:3},()=>request('/api/security/revoke-other-sessions','POST',cookies[0],{password})));
+ assert.ok(revocations.every(r=>r.status===200));
+ assert.equal(revocations.reduce((n,r)=>n+r.data.revoked,0),3);
+ assert.equal((await request('/api/me','GET',cookies[0])).status,200);
+ for(const cookie of cookies.slice(1))assert.equal((await request('/api/me','GET',cookie)).status,401);
+ const logouts=await Promise.all(Array.from({length:3},()=>request('/api/auth/logout','POST',cookies[0],{})));
+ assert.ok(logouts.every(r=>r.status===200));
+ assert.ok(logouts.every(r=>/Max-Age=0/.test(r.cookie)));
+ assert.equal((await request('/api/me','GET',cookies[0])).status,401);
+ assert.equal((await request('/api/auth/login','POST','',{email,password})).status,200);
+});

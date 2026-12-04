@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {tenantId,requireTenant,requireTenantReport} from '../src/tenant-access.js';
+const db=new DatabaseSync(':memory:');
+db.exec("CREATE TABLE organizations(id TEXT PRIMARY KEY,user_id TEXT); CREATE TABLE reports(id TEXT PRIMARY KEY,org_id TEXT)");
+const a='aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa',b='bbbbbbbb-bbbb-4bbb-bbbb-bbbbbbbbbbbb',r='cccccccc-cccc-4ccc-cccc-cccccccccccc';
+db.prepare('INSERT INTO organizations VALUES(?,?)').run(a,'user-a');
+db.prepare('INSERT INTO organizations VALUES(?,?)').run(b,'user-b');
+db.prepare('INSERT INTO reports VALUES(?,?)').run(r,b);
+test('valid UUID accepted and normalized lookup',()=>{assert.equal(tenantId(a),a);assert.equal(requireTenant(db,{id:'user-a'},a).id,a)});
+test('tenant rejects injected, malformed and array identifiers',()=>{for(const id of [null,undefined,[],{},a+' OR 1=1',a+'%00','../'+a,'',123])assert.equal(requireTenant(db,{id:'user-a'},id),null)});
+test('tenant denies cross-user organization access',()=>{assert.equal(requireTenant(db,{id:'user-a'},b),null);assert.equal(requireTenant(db,null,a),null)});
+test('report denies cross-tenant read despite valid report UUID',()=>{assert.equal(requireTenantReport(db,{id:a},r),null);assert.equal(requireTenantReport(db,{id:b},r).id,r)});
+test('report rejects invalid IDs and absent tenant',()=>{assert.equal(requireTenantReport(db,{id:b},r+'--'),null);assert.equal(requireTenantReport(db,null,r),null)});

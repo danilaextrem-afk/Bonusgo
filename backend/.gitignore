@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+*.sqlite
+*.sqlite-*
+coverage/
+playwright-report/
+
+*ydb*credentials*.json
+*authorized*key*.json
+*iam-token*.txt

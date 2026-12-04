@@ -1,0 +1,215 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d21"><meta name="description" content="SELLERGUARD — аналитика и предварительная финансовая сверка отчётов Wildberries и Ozon. Выявляйте расхождения, проверяйте удержания и экспортируйте результаты."><title>SELLERGUARD — Проверка финансовых отчётов Wildberries и Ozon</title><link rel="canonical" href="/" /><link rel="icon" href="favicon.svg" type="image/svg+xml"><style>:root{color-scheme:dark;--bg:#090d0c;--panel:#121816;--panel2:#19201c;--stroke:#27322b;--lime:#b9ff4c;--text:#eff5ed;--muted:#85938a;--red:#ff987e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;font-size:14px;line-height:1.6}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}[hidden]{display:none!important}.wrap{max-width:1230px;margin:auto;padding-left:34px;padding-right:34px}.glow{position:absolute;top:0;right:0;width:60vw;height:700px;pointer-events:none;background:radial-gradient(ellipse at 65% 25%,#a8ff2c0b,transparent 65%)}.top{height:85px;max-width:1440px;margin:auto;padding:0 36px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202a23;position:relative;z-index:2}.brand{display:flex;align-items:center;gap:12px;font-size:16px;letter-spacing:.035em;font-weight:800}.brand small{display:block;font-size:8px;font-weight:700;letter-spacing:.19em;color:#728274}.symbol{background:var(--lime);color:#091009;display:grid;place-items:center;width:35px;height:35px;border-radius:8px;font-size:24px;letter-spacing:-.12em}.symbol span{font-size:12px;align-self:start}.lime{color:var(--lime)}nav{display:flex;gap:36px;color:#a8b4a9;font-size:12px}nav a:hover,.footer a:hover{color:var(--lime)}.navend{display:flex;gap:23px;align-items:center}.live{font-size:10px;color:#8b9c8b;letter-spacing:.12em}.live i,.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-right:6px;box-shadow:0 0 14px #b9ff4c}.primary{background:var(--lime);border:1px solid var(--lime);border-radius:6px;color:#10170b;padding:16px 22px;font-weight:800;font-size:12px;transition:.2s}.primary:hover{background:#d1ff8e;transform:translateY(-2px)}.primary b{padding-left:24px}.outline{background:transparent;color:#e2e9e1;border:1px solid #455046;border-radius:6px;padding:13px 19px;font-weight:700}.outline:hover{border-color:var(--lime)}button:disabled{opacity:.4;cursor:not-allowed}.small{padding:10px 16px;font-size:11px}.hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:40px;padding-top:105px;padding-bottom:110px;min-height:675px}.eyebrow,.sectionLabel,.overline{color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.17em}.hero h1{font-size:clamp(48px,5vw,75px);line-height:1.09;letter-spacing:-.065em;margin:28px 0}.hero h1 span,.sectionHead h2 span,.cta h2 span{color:var(--lime)}.heroCopy>p{max-width:510px;color:#9daaa0;font-size:14px;line-height:1.95}.actions{display:flex;align-items:center;gap:26px;margin-top:34px}.secondary{font-size:12px;font-weight:800;color:#dce6da}.secondary b{padding-left:10px}.trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:32px;color:#728173;font-size:10px}.dashboardPreview{position:relative;border:1px solid #3b5037;background:#0e1510;border-radius:13px;box-shadow:0 32px 100px #000b,0 0 80px #b9ff4c09;transform:perspective(1100px) rotateY(-5deg) rotateX(2deg);overflow:hidden}.windowbar{height:40px;background:#1a241d;border-bottom:1px solid #354238;display:flex;align-items:center;justify-content:space-between;padding:0 17px;color:#8c9b8e;font-size:9px;letter-spacing:.1em}.windowdots{display:flex;gap:5px}.windowdots i{width:7px;height:7px;border-radius:50%;background:#3e5243}.windowdots i:first-child{background:#ff8c75}.windowdots i:nth-child(2){background:#e8d179}.green{color:var(--lime)}.previewInner{padding:24px}.previewTop{display:flex;justify-content:space-between;align-items:center}.previewTop h3{margin:3px 0 20px;font-size:18px}.period{font-size:9px;border:1px solid #3a4a3d;padding:7px 9px;border-radius:5px}.metricGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:#19221c;border:1px solid #2e3d30;border-radius:6px;padding:14px 12px}.metric small{font-size:8px;color:#8f9f91;letter-spacing:.1em}.metric strong{display:block;font-size:19px;letter-spacing:-.05em;margin:8px 0 3px}.metric span{font-size:8px;color:#859587}.metric .up{color:var(--lime)}.metric.alert{border-color:#735443}.metric.alert strong,.metric.alert span{color:#ffad80}.chartHeading{display:flex;justify-content:space-between;margin:22px 0 10px;font-size:11px;font-weight:800}.chartHeading span{font-size:8px;color:#a5b1a4}.chart{width:100%;height:155px}.previewTable{margin-top:12px;border-top:1px solid #2c3c2f}.previewTable>div{display:grid;grid-template-columns:1fr 110px 90px;padding:10px 0;border-bottom:1px solid #243127;font-size:9px}.previewTable>div:first-child{color:#8a9a8b;font-size:8px}.previewTable b{font-weight:600}.previewTable em{font-style:normal;color:#ffb18a}.previewTable strong{color:var(--lime)}.demoBadge{position:absolute;right:15px;bottom:8px;color:#607664;font-size:7px;letter-spacing:.1em}.strip{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:25px;padding-bottom:25px;border-top:1px solid #29332b;border-bottom:1px solid #29332b;color:#8a978a}.strip span{font-size:9px;letter-spacing:.14em}.strip strong{font-size:14px;letter-spacing:.1em;color:#a9b8a9}.section{padding-top:120px;padding-bottom:110px}.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:40px;margin:20px 0 46px}.sectionHead h2,.cta h2{font-size:clamp(38px,4vw,59px);line-height:1.17;letter-spacing:-.055em;margin:0}.sectionHead p{max-width:370px;color:#89998e;line-height:1.9}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:#121916;border:1px solid #2a352d;border-radius:10px;padding:30px;min-height:235px;position:relative;overflow:hidden}.feature.big{grid-column:span 2}.featureIcon{color:var(--lime);font-size:30px;font-weight:700;margin-bottom:24px}.feature h3{font-size:17px;margin:0 0 12px}.feature p{color:#8e9e91;font-size:12px;line-height:1.85;max-width:500px}.featureMock{background:#202a22;border:1px solid #405143;border-radius:7px;padding:12px 15px;max-width:340px;margin-top:20px;color:#b9c6b7;font-size:10px}.featureMock b{float:right;color:var(--lime)}.featureMock div{border-top:1px solid #37483b;padding-top:8px;margin-top:10px;color:var(--lime)}.miniPill{display:inline-block;color:#ffad8a;border:1px solid #62473a;padding:6px 12px;font-size:9px;margin-top:14px}.miniBars{height:65px;display:flex;align-items:end;gap:8px}.miniBars i{width:20px;background:#789e45;height:40%;border-radius:3px 3px 0 0}.miniBars i:nth-child(2){height:75%}.miniBars i:nth-child(3){height:50%}.miniBars i:nth-child(4){height:88%;background:var(--lime)}.miniBars i:nth-child(5){height:67%}.miniBars i:nth-child(6){height:95%;background:var(--lime)}.miniBars i:nth-child(7){height:80%}.miniBars i:nth-child(8){height:100%;background:var(--lime)}.process{background:#111713;border-top:1px solid #273329;border-bottom:1px solid #273329}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.steps>div{border-top:1px solid #465849;padding-top:22px}.steps span{font-size:12px;color:var(--lime)}.steps h3{font-size:19px;margin-top:34px}.steps p{color:#8b9b8e;font-size:12px;max-width:260px}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.plan{background:#121916;border:1px solid #2e3b31;border-radius:10px;padding:32px;position:relative}.plan:nth-child(2){border-color:#8ebc53;background:linear-gradient(180deg,#1b291b,#121916 50%)}.planTag{position:absolute;right:16px;top:14px;color:var(--lime);font-size:8px;letter-spacing:.13em}.plan small{color:var(--lime);font-weight:800;letter-spacing:.15em}.plan h3{font-size:37px;letter-spacing:-.05em;margin:20px 0 5px}.plan h3 span{font-size:11px;color:#89998b;font-weight:500;letter-spacing:0}.plan p{color:#8b9b8e;font-size:12px}.plan ul{padding:20px 0;list-style:none;min-height:190px}.plan li{padding:8px 0;font-size:12px;color:#bac7b9}.plan li:before{content:'✓';color:var(--lime);margin-right:12px}.planBtn{width:100%}.cta{background:linear-gradient(100deg,#1c2c1d,#172018);border:1px solid #40513a;border-radius:12px;padding-top:55px;padding-bottom:55px;display:flex;align-items:center;justify-content:space-between;gap:30px;margin-bottom:90px}.cta h2{margin:18px 0}.cta p{color:#9aa99b}.footer{border-top:1px solid #2a362d;padding-top:36px;padding-bottom:45px;display:flex;justify-content:space-between;gap:25px;color:#879688;font-size:10px}.footer .brand{font-size:13px;color:white}.footerLinks{display:flex;gap:14px}.appScreen{display:flex;min-height:calc(100vh - 85px);border-top:1px solid #2a372d}.sidebar{width:245px;background:#111815;border-right:1px solid #28352c;padding:27px 16px;display:flex;flex-direction:column;gap:9px;flex-shrink:0}.sidebarBrand{font-size:13px;font-weight:800;letter-spacing:.05em;margin-bottom:35px}.sidebarBrand>span{color:var(--lime)}.sidebar small{font-size:9px;color:#6f8272;letter-spacing:.13em;margin:0 10px 12px}.side{border:0;background:transparent;color:#94a596;text-align:left;padding:13px;border-radius:6px;font-size:12px}.side.active,.side:hover{background:#253328;color:var(--lime)}.sideBottom{margin-top:auto;border-top:1px solid #334136;padding-top:20px;display:flex;justify-content:space-between;align-items:center;color:var(--lime);font-size:10px}.sideBottom button{border:0;background:none;color:#9daea0}.workspace{padding:36px;flex:1;min-width:0;max-width:1300px}.workHeader{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:32px}.workHeader h2{font-size:28px;margin:4px 0;letter-spacing:-.04em}.workControls{display:flex;gap:12px}.workControls select,select,input{background:#1c251f;border:1px solid #405044;color:#e8f2e8;border-radius:6px;padding:11px;min-width:0}.panel{background:#141c17;border:1px solid #2e3d32;border-radius:10px;padding:24px;margin-bottom:20px}.panel h3{margin-top:0}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.kpi{background:#151e18;border:1px solid #304034;border-radius:8px;padding:21px}.kpi small{color:#9ba99b;font-size:10px}.kpi strong{display:block;font-size:25px;letter-spacing:-.04em;margin:7px 0}.kpi span{color:#7e9581;font-size:10px}.dataTable{width:100%;border-collapse:collapse;min-width:640px}.dataTable th,.dataTable td{text-align:left;padding:13px 10px;border-bottom:1px solid #2d3b31;font-size:11px}.dataTable th{color:#8ea08f;font-size:9px;letter-spacing:.08em}.scroll{overflow-x:auto}.status{border-radius:4px;padding:4px 7px;font-size:9px}.status.review{background:#463125;color:#ffb189}.status.ok{background:#243b25;color:var(--lime)}.status.unverified{background:#34352a;color:#d5d0a0}.uploadArea{border:1px dashed #5a765c;border-radius:10px;padding:30px;text-align:center;background:#1a241c}.uploadArea input{width:100%;max-width:450px}.fieldGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}.fieldGrid label,.authBox label{display:flex;flex-direction:column;gap:8px;font-size:11px;color:#b3c3b4}.fieldGrid select,.fieldGrid input{width:100%}.help{color:#8fa28f;font-size:11px;line-height:1.8}.notice{border:1px solid #5a5136;background:#27271d;color:#dbce98;padding:12px;border-radius:6px;font-size:11px;margin:16px 0}.error{color:var(--red);font-size:12px}.overlay{position:fixed;inset:0;background:#020604db;z-index:20;display:grid;place-items:center;padding:18px}.authBox{position:relative;background:#17201a;border:1px solid #435747;border-radius:14px;width:min(100%,420px);padding:36px;box-shadow:0 30px 100px #000}.authBrand{margin-bottom:25px}.authBox h2{font-size:27px;margin:0}.authBox p{color:#9aab9d;font-size:12px}.authBox form{display:grid;gap:16px;margin-top:25px}.authBox input{width:100%}.full{width:100%}.close{position:absolute;top:13px;right:18px;background:none;color:#c2d3c2;border:0;font-size:28px}.linkButton{background:none;border:0;color:var(--lime);padding:0;margin-top:12px;font-size:12px}.toast{position:fixed;bottom:25px;right:25px;z-index:30;background:#27392a;border:1px solid #6a9459;border-radius:8px;padding:16px;color:white;max-width:330px;box-shadow:0 10px 40px #0009}.hiddenOnApp{display:none!important}@media(max-width:1050px){.hero{grid-template-columns:1fr;padding-top:65px}.dashboardPreview{transform:none;max-width:730px}.features{grid-template-columns:repeat(2,1fr)}.plans{gap:10px}.plan{padding:20px}.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.wrap{padding-left:20px;padding-right:20px}.top{padding:0 17px;height:68px}.brand small,nav,.live{display:none}.brand{font-size:13px}.hero{padding-top:55px;padding-bottom:65px;gap:35px}.hero h1{font-size:47px}.actions{flex-wrap:wrap;gap:15px}.dashboardPreview{margin:0 -7px}.previewInner{padding:13px}.metricGrid{gap:5px}.metric{padding:9px 7px}.metric strong{font-size:12px}.previewTable>div{grid-template-columns:1fr 80px 60px}.strip{flex-wrap:wrap;justify-content:center}.section{padding-top:75px;padding-bottom:75px}.sectionHead{display:block}.sectionHead p{margin-top:20px}.features,.steps,.plans{grid-template-columns:1fr}.feature.big{grid-column:span 1}.cta{display:block;margin:0 15px 60px;padding:30px}.cta .primary{margin-top:15px}.footer{display:block}.footer>div{margin-bottom:16px}.sidebar{width:100%;padding:8px;flex-direction:row;flex-wrap:wrap;gap:4px}.sidebarBrand,.sidebar small,.sideBottom{display:none}.side{font-size:10px;padding:9px}.appScreen{flex-direction:column}.workspace{padding:18px}.workHeader{display:block}.workControls{margin-top:15px}.workControls select{max-width:180px}.kpis{gap:8px}.kpi{padding:12px}.kpi strong{font-size:17px}.fieldGrid{grid-template-columns:1fr}}
+/* Crawlable editorial pages and standalone free calculator */
+.seoWrap{max-width:1150px;padding-top:100px;padding-bottom:100px}.seoWrap h1{font-size:clamp(38px,6vw,73px);line-height:1.12;letter-spacing:-.07em;max-width:900px;margin:25px 0}.seoLead{font-size:clamp(16px,2vw,20px);color:#aabbad;line-height:1.75;max-width:800px}.seoActions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:35px 0 65px}.seoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:40px}.seoCard{padding:30px;background:#141e16;border:1px solid #334636;border-radius:12px}.seoCard h2{font-size:22px;letter-spacing:-.04em}.seoCard p{line-height:1.85;font-size:14px;color:#a7b9a8}.seoFAQ{margin:70px 0}.seoFAQ h2{font-size:32px}.faq{border-bottom:1px solid #304136;padding:22px 0;color:#cedccd}.faq summary{cursor:pointer;font-size:16px;font-weight:600}.faq p{font-size:14px;color:#99ad9e;line-height:1.8}.seoNext{border:1px solid #4d7041;background:linear-gradient(100deg,#1c2d1b,#111913);padding:44px;border-radius:14px;margin:55px 0}.seoNext h2{font-size:30px}.seoNext p{color:#afbdaf;line-height:1.8}.seoRelated{display:flex;flex-wrap:wrap;gap:12px}.seoRelated a{padding:10px 13px;border:1px solid #36513b;border-radius:7px;color:#bfeea8;font-size:13px}.calculator{margin:30px 0 50px}.calcGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.calcGrid label{display:grid;gap:8px;font-size:13px;color:#c4d3c4}.calcResult{border:1px solid #6c8f57;background:#1b2a1c;border-radius:10px;padding:22px;margin-top:22px;display:grid;gap:8px}.calcResult span{color:#c6d6be}.calcResult strong{font-size:32px;color:var(--lime)}.calcResult small{color:#a9baa9}.seoWrap a:not(.primary):not(.secondary):not(.seoRelated a){color:#bcf99a}@media(max-width:700px){.seoWrap{padding-top:60px}.seoGrid,.calcGrid{grid-template-columns:1fr}.seoCard,.seoNext{padding:22px}}
+@media print{header,.sidebar,.workControls,.footer,.seoActions{display:none!important}body{background:white!important;color:black!important}.seoCard{color:black;background:white}}
+/* Updated workspace controls */
+.resultBar{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.resultBar h3{margin:8px 0}.resultActions{display:flex;gap:9px;flex-wrap:wrap}.danger{color:#e99981!important;border-color:#965c4d!important}
+.panel summary{cursor:pointer;color:#d2e4d1;padding:13px 0}.fieldGrid input:focus,.fieldGrid select:focus{outline:2px solid #b9ff4c;outline-offset:2px}
+.dataTable td{max-width:250px;overflow-wrap:anywhere;vertical-align:top}.dataTable td .status{white-space:nowrap}.dataTable th{white-space:nowrap}
+@media(max-width:700px){.resultActions{width:100%}.resultActions button{flex:1}.resultBar{display:block}.resultBar .resultActions{margin-top:15px}}
+
+@media print {
+  #landing,.top,.sidebar,.workHeader,.footer,.glow,.resultActions,.notice,.toast,.authBox,.sideBottom{display:none!important}
+  #appScreen,#workContent,.workspace,.panel{display:block!important;width:100%!important;max-width:none!important;padding:0!important;margin:0 0 15px!important;overflow:visible!important;background:#fff!important;color:#111!important;border-color:#ddd!important}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .kpi{background:#fff!important;color:#111!important;border-color:#aaa!important;break-inside:avoid}
+  .kpi small,.kpi strong,.help,.panel h3,.dataTable td,.dataTable th{color:#111!important}
+  .scroll{overflow:visible!important}.dataTable{min-width:0;font-size:8pt}.dataTable td,.dataTable th{padding:4px;font-size:8pt}
+  .panel{break-inside:avoid-page}.status{border:1px solid #aaa;color:#111!important;background:#fff!important}
+  body{background:#fff!important;color:#111!important}
+}
+
+/* v1.1 case-review workflow and owner data controls */
+.reviewList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.reviewCard{border:1px solid #35483a;background:#111a14;border-radius:10px;padding:16px;min-width:0}
+.reviewCardHead{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;overflow-wrap:anywhere}
+.reviewCardHead .status{flex-shrink:0}.reviewCard p{margin:10px 0}
+.reviewFields{display:grid;gap:10px}.reviewFields label{font-size:11px;display:grid;gap:6px;color:#bccfbd}
+.reviewFields textarea,.deleteBox input{display:block;resize:vertical;width:100%;min-height:40px;background:#1c251f;border:1px solid #405044;border-radius:6px;color:#e8f2e8;padding:11px;font:inherit}
+.reviewFields button{justify-self:end}.deleteBox{border-top:1px solid #334336;margin-top:22px;padding-top:15px}
+.status.tolerance{background:#36412c;color:#b9db88}
+@media(max-width:760px){.reviewList{grid-template-columns:1fr}}
+@media print{.reviewList,.deleteBox{display:none!important}}
+
+.reviewTimeline{margin-top:14px;padding:15px;border:1px solid #354b35;border-radius:12px;background:#101c16}.reviewChange{border-top:1px solid #283c2e;padding:12px 0;overflow-wrap:anywhere}.reviewChange p{margin:6px 0 0;white-space:pre-wrap}
+/* Two-source, reversible audit workflow */
+.payoutPreview{margin-top:20px;padding:16px;border:1px solid var(--line,#29322d);border-radius:14px;background:rgba(16,22,19,.65)}
+.payoutPreview:empty{display:none}
+.payoutPreview .fieldGrid{margin:14px 0}
+.payoutPreview table{font-size:12px}
+@media(max-width:760px){.payoutPreview{padding:10px}.payoutPreview .dataTable{min-width:540px}}
+
+/* v1.5 marketing refinement */
+.navDemo{color:#c9ff93!important;border:1px solid #466338;padding:8px 13px;margin:-9px 0;border-radius:8px;background:#162418}
+.top{backdrop-filter:blur(18px)}
+.dashboardPreview{transition:transform .35s ease,box-shadow .35s ease}
+.dashboardPreview:hover{transform:translateY(-5px) rotate(0);box-shadow:0 45px 100px #000c,0 0 95px #b9ff4c15}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style><style>/* SELLERGUARD Aurora · original brand blending marketplace-inspired violet and cobalt. */
+:root{
+ color-scheme:dark;
+ --bg:#090b1b;--panel:#14172d;--panel2:#1a1d38;--stroke:#303651;
+ --lime:#af78ff;--text:#f5f6ff;--muted:#a6acc5;--red:#ff9ca2;
+ --sg-violet:#9c55f7;--sg-magenta:#dd4dbb;--sg-blue:#2979ff;--sg-ink:#11142b;
+ --sg-sheen:linear-gradient(115deg,#cc5db6 0%,#9156fa 45%,#397dff 100%);
+}
+body{background:#090b1b;color:#f7f7ff;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.005em}
+.glow{position:absolute;top:0;right:0;width:100%;height:1020px;opacity:1;background:radial-gradient(ellipse 580px 580px at 80% 34%,#395eff20,transparent 77%),radial-gradient(ellipse 620px 620px at 24% 8%,#a839e417,transparent 70%);z-index:0}
+.wrap{max-width:1390px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b47cff;outline-offset:3px}
+.top{max-width:none;height:83px;padding-inline:max(32px,calc((100vw - 1350px)/2));position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff17;background:#0b0d21dc;backdrop-filter:blur(20px)}
+.brand{font-size:16px;letter-spacing:-.035em;font-weight:900;gap:12px;white-space:nowrap}
+.brand small{font-size:8px;letter-spacing:.15em;color:#9198ba;font-weight:650}
+.brand .symbol,.symbol{width:41px;height:41px;border-radius:13px;color:white;background:linear-gradient(140deg,#e350b6 0%,#8754f7 53%,#2a79ff 100%);box-shadow:0 8px 22px #633dff38}
+.brand .symbol{letter-spacing:-.1em}
+.lime{color:#b98cff}
+nav{gap:29px;color:#b8bdd3;font-size:13px;font-weight:550}
+nav a:hover,.footer a:hover{color:#fff}
+.navDemo{border:1px solid #7748ec7a!important;background:#36205a92!important;color:#e0caff!important;border-radius:10px!important;font-weight:750}
+.live{font-size:10px;color:#a8b3d9}
+.live i,.dot{background:#689cff;box-shadow:0 0 0 4px #4f74ff27,0 0 15px #4c79ff88}
+.primary{background:var(--sg-sheen);color:#fff;border:1px solid #ac63ff38;border-radius:12px;padding:17px 25px;box-shadow:0 12px 35px #7655ff35;font-size:13px;letter-spacing:-.015em}
+.primary:hover{background:linear-gradient(115deg,#ec67c5,#a26aff,#538bff);transform:translateY(-2px);box-shadow:0 15px 42px #655aff58}
+.outline{background:#14172d;color:#e7eaff;border:1px solid #4a5077;border-radius:12px}
+.outline:hover{border-color:#9a7dff;background:#272341}
+.small{padding:11px 18px;font-size:12px}
+.hero{position:relative;z-index:1;grid-template-columns:minmax(0,1fr) minmax(510px,1.1fr);gap:60px;padding-top:112px;padding-bottom:115px;min-height:755px}
+.heroCopy{max-width:620px}
+.eyebrow,.sectionLabel,.overline{color:#b9a0ff;font-size:11px;font-weight:800;letter-spacing:.14em}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #7c56e04f;border-radius:999px;background:#9e5cf116}
+.eyebrow .dot{width:7px;height:7px}
+.hero h1{font-size:clamp(57px,5.6vw,88px);font-weight:840;letter-spacing:-.078em;line-height:1.045;margin:27px 0 28px;text-wrap:balance}
+.hero h1 span,.sectionHead h2 span,.cta h2 span{background:var(--sg-sheen);background-clip:text;-webkit-background-clip:text;color:transparent}
+.heroCopy>p{font-size:16px;line-height:1.8;color:#aeb5d0;max-width:500px}
+.actions{gap:22px;margin-top:38px}
+.secondary{font-size:13px;color:#e0d6ff}
+.secondary:hover{color:#fff}
+.trust{font-size:11px;color:#a2a9c8;gap:13px 21px;margin-top:38px}
+.trust span::first-letter{color:#a784ff}
+.dashboardPreview{background:#f8f9ff;border:1px solid #ced6fb;border-radius:22px;overflow:hidden;transform:perspective(1200px) rotateY(-3deg) rotateX(1deg);box-shadow:0 45px 125px #02061690,0 0 0 8px #a783ff0c,0 0 90px #3d7aff2f;color:#242b4b}
+.dashboardPreview:hover{transform:translateY(-6px) rotateY(0deg) rotateX(0deg);box-shadow:0 49px 125px #02061690,0 0 0 9px #a783ff16}
+.windowbar{height:49px;background:#f2f4ff;border-bottom:1px solid #e1e5f4;color:#77809f;padding:0 22px;font-size:10px}
+.windowdots i{background:#cfd4e5}
+.windowdots i:first-child{background:#f5a0c1}
+.windowdots i:nth-child(2){background:#f5c078}
+.windowdots i:nth-child(3){background:#86c7ff}
+.green{color:#4667e8;font-weight:800}
+.previewInner{padding:27px 27px 30px}
+.previewTop .overline{color:#7e6db2;font-size:9px}
+.previewTop h3{color:#212845;font-size:20px;margin:4px 0 23px}
+.previewTop .muted{color:#886afc}
+.period{background:#fff;color:#637093;border:1px solid #dae0f0;border-radius:8px;font-size:10px}
+.metricGrid{gap:10px}
+.metric{background:#fff;border:1px solid #e3e7f3;border-radius:12px;box-shadow:0 3px 18px #34417a09;padding:17px 14px}
+.metric:first-child{background:linear-gradient(160deg,#eee4ff,#f9f5ff);border-color:#e0caff}
+.metric small{color:#7883a5;font-size:9px}
+.metric strong{color:#222a4f;font-size:clamp(15px,1.75vw,21px);letter-spacing:-.065em}
+.metric span{color:#8691ad;font-size:9px}
+.metric .up{color:#8853d7}
+.metric.alert{background:#e9f1ff;border-color:#cee0ff}
+.metric.alert strong,.metric.alert span{color:#2465d1}
+.chartHeading{color:#253051;font-size:12px;margin:25px 0 13px}
+.chartHeading span{color:#8995b2}
+.previewTable{border-top:1px solid #e1e6f5;margin-top:20px}
+.previewTable>div{color:#374063;border-color:#e5e9f4;font-size:10px;padding:12px 0}
+.previewTable>div:first-child{color:#919ab4;font-size:9px}
+.previewTable em{color:#b65788}
+.previewTable strong{color:#316acb}
+.demoBadge{bottom:7px;color:#8b95b2;font-size:8px}
+.strip{border-color:#262c47;padding-top:30px;padding-bottom:30px;color:#8b94b8}
+.strip strong{color:#e5e6ff;letter-spacing:-.02em;font-weight:850;font-size:16px}
+.strip strong:nth-of-type(1){color:#c278fb}
+.strip strong:nth-of-type(2){color:#6aa1ff}
+.section{padding-top:115px;padding-bottom:110px}
+.sectionHead h2,.cta h2{font-size:clamp(39px,4.4vw,62px);font-weight:780;letter-spacing:-.07em}
+.sectionHead p{color:#a4aecb;font-size:14px;line-height:1.85}
+.features{gap:16px}
+.feature{background:linear-gradient(145deg,#181b34,#101426);border:1px solid #343b60;border-radius:18px;padding:33px;box-shadow:0 14px 60px #01041726}
+.feature.big{background:radial-gradient(ellipse at 88% 10%,#9150ff23,transparent 58%),linear-gradient(140deg,#221938,#14172c);border-color:#694a9899}
+.feature:nth-child(3){background:radial-gradient(ellipse at 90% 90%,#186cff24,transparent 68%),#15172f}
+.featureIcon{color:#ab89ff;font-size:32px;margin-bottom:24px}
+.feature:nth-child(3) .featureIcon{color:#6ca4ff}
+.feature h3{font-size:19px;letter-spacing:-.035em}
+.feature p{color:#adb5cf;font-size:13px;line-height:1.85}
+.featureMock{background:#13172e;border:1px solid #5b4778;border-radius:10px;color:#d1cceb}
+.featureMock b,.featureMock div{color:#b78fff}
+.featureMock div{border-color:#493d6d}
+.miniPill{color:#f2aac4;border-color:#80506e;background:#3d20353a;border-radius:8px}
+.miniBars i{background:linear-gradient(180deg,#708ffe,#433c98);border-radius:6px 6px 2px 2px}
+.miniBars i:nth-child(4),.miniBars i:nth-child(6),.miniBars i:nth-child(8){background:linear-gradient(180deg,#d170f3,#6d50da)}
+.process{background:linear-gradient(90deg,#121126,#101830);border-color:#272d52}
+.steps>div{border-color:#50577b}
+.steps span{color:#a78bff}
+.steps h3{font-size:20px}
+.steps p{color:#aab3d0;font-size:13px}
+.plans{gap:16px}
+.plan{background:#171a31;border:1px solid #323b60;border-radius:18px;padding:33px;box-shadow:0 20px 70px #05061523}
+.plan:nth-child(2){background:radial-gradient(ellipse at 100% 0%,#b35aff2a,transparent 65%),#1b193a;border-color:#8060ce;box-shadow:0 15px 70px #7d38fd20}
+.planTag,.plan small{color:#b69aff}
+.plan h3{font-size:43px}
+.plan h3 span,.plan p{color:#a9b1cf}
+.plan li{color:#d7d9eb}
+.plan li:before{color:#a98aff}
+.cta{background:radial-gradient(circle at 95% 0%,#4487ff4d,transparent 45%),radial-gradient(circle at 10% 80%,#b93da746,transparent 52%),linear-gradient(108deg,#282048,#172444);border:1px solid #615fa9;border-radius:24px;padding:58px 65px;box-shadow:0 24px 90px #04091a4b}
+.cta p{color:#c1c6e3}
+.footer{border-color:#313655;color:#9ba7c7}
+.footer .brand{color:#f1f2ff}
+/* Authenticated application shares the Aurora visual system. */
+.appScreen{border-color:#303653}
+.sidebar{background:#10132a;border-color:#2d3150;padding:29px 17px}
+.sidebarBrand>span{color:#b78fff}
+.sidebar small{color:#8890b1}
+.side{color:#b2bbd7;border-radius:10px}
+.side.active,.side:hover{color:#ebe5ff;background:linear-gradient(95deg,#673ba864,#26478650);box-shadow:inset 3px 0 0 #a16fff}
+.sideBottom{border-color:#343859;color:#b68dff}
+.sideBottom button{color:#b7bfd6}
+.workspace{max-width:1500px;padding:36px 44px}
+.workHeader h2{font-size:31px}
+.workControls select,select,input{background:#1a1e3a;border:1px solid #464e78;color:#fff;border-radius:10px;padding:12px}
+.panel,.kpi{background:#171b35;border:1px solid #353b63;border-radius:15px}
+.kpi{box-shadow:0 8px 20px #05071723}
+.kpi small{color:#a3acd0}
+.kpi strong{color:#f8f7ff}
+.kpi span{color:#a5b0d7}
+.dataTable th,.dataTable td{border-color:#333a5a}
+.dataTable th{color:#bbc5e9}
+.status.review{background:#49304f;color:#ffbbde}
+.status.ok{background:#203b6a;color:#91baff}
+.status.unverified{background:#45364d;color:#f1c1e3}
+.uploadArea{background:#1b1a3c;border-color:#6d69ab}
+.fieldGrid label,.authBox label{color:#c2c7e5}
+.help{color:#a9b5d5}
+.notice{background:#25233e;border-color:#62528a;color:#e2cfff}
+.error{color:#ffa9c1}
+.authBox{background:linear-gradient(165deg,#282049,#141a34);border:1px solid #61548c;border-radius:22px}
+.authBox p{color:#b3b9d7}
+.linkButton{color:#c8a9ff}
+.toast{background:#252045;border-color:#7b63c1;color:#fff}
+.seoCard{background:#191c38;border:1px solid #3b4268;border-radius:18px}
+.seoCard p,.seoLead{color:#aeb7d5}
+.faq{border-color:#343958;color:#e6e8fb}
+.faq p{color:#a7b1ce}
+.seoNext{background:linear-gradient(110deg,#39204f,#1a2c57);border-color:#765ba8;border-radius:20px}
+.seoNext p{color:#c9c2e4}
+.seoRelated a{border-color:#6e5aae;color:#d5c1ff;border-radius:10px}
+.calcResult{background:#252549;border-color:#7771bb;border-radius:16px}
+.calcResult strong{color:#c5abff}
+.reviewCard{background:#191e39;border-color:#41486b;border-radius:15px}
+.reviewFields textarea,.deleteBox input{background:#202545;border-color:#535f86;color:#fff;border-radius:10px}
+.reviewTimeline{background:#181f3a;border-color:#39496c}
+.reviewChange{border-color:#303d60}
+.payoutPreview{background:#1a1e3a;border-color:#394362}
+.panel summary{color:#dcd5fa}
+/* Accessibility and compact layouts */
+@media(max-width:1200px){.top{padding-inline:26px}.hero{gap:34px;grid-template-columns:1fr 1.05fr}.hero h1{font-size:clamp(48px,5.8vw,76px)}}
+@media(max-width:850px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:42px;padding-top:70px}.heroCopy{max-width:none}.dashboardPreview{width:100%;max-width:750px;align-self:center;transform:none}.top{padding-inline:20px}.top nav{display:none}}
+@media(max-width:700px){.top{height:72px}.hero{padding-top:58px;padding-bottom:70px}.hero h1{font-size:clamp(45px,10.5vw,65px)}.heroCopy>p{font-size:14px}.metric strong{font-size:13px}.metric{padding:11px 9px}.previewInner{padding:13px}.cta{padding:30px}.workspace{padding:20px}.trust{gap:11px}}
+@media(prefers-reduced-motion:reduce){.dashboardPreview,.primary{transition:none!important;transform:none!important}}
+/* Keep the directional glyph inside the compact logo at all widths. */
+.symbol{position:relative;display:flex;align-items:center;justify-content:center;line-height:1;padding-right:3px}
+.symbol span{position:absolute;top:4px;right:5px;font-size:10px;line-height:1;align-self:auto;margin:0}
+@media(max-width:700px){.actions{align-items:stretch;gap:14px}.actions .primary{width:100%;max-width:260px}.actions .secondary{display:inline-flex;align-items:center;min-height:38px}}
+</style></head><body><div class="glow"></div><header class="top"><a class="brand" href="/"><span class="symbol">S<span>↗</span></span><span>SELLER<span class="lime">GUARD</span><small> / FINANCIAL INTELLIGENCE</small></span></a><nav><a href="SELLERGUARD-AURORA-DEMO.html" class="navDemo">Живое демо</a><a href="#features">Возможности</a><a href="#how">Как работает</a><a href="#pricing">Тарифы</a></nav><div class="navend"><span class="live"><i></i> BETA 1.11</span><button class="small outline" id="openAuth">Войти / Начать</button></div></header><main id="landing"><section class="hero wrap"><div class="heroCopy"><div class="eyebrow"><span class="dot"></span> ПРЕМИАЛЬНАЯ АНАЛИТИКА · WILDBERRIES × OZON</div><h1>Ваши продажи.<br><span>Ваши деньги.</span><br>Ваш контроль.</h1><p>Один центр финансового контроля для Wildberries и Ozon. Превратите отчёты в понятную финансовую картину: Проверяйте удержания, сравнивайте расчётные суммы и находите операции, требующие внимания.</p><div class="actions"><button class="primary" id="start">Начать бесплатно <b>↗</b></button><a href="SELLERGUARD-AURORA-DEMO.html" class="secondary">Открыть живое демо <b>↗</b></a></div><div class="trust"><span>✓ Рабочая демоверсия без регистрации</span><span>✓ Без привязки API маркетплейса</span><span>✓ CSV и Excel</span><span>✓ РФ и Беларусь</span></div></div><div class="dashboardPreview"><div class="windowbar"><div class="windowdots"><i></i><i></i><i></i></div><span>SELLERGUARD / OVERVIEW</span><span class="green">● DEMO</span></div><div class="previewInner"><div class="previewTop"><div><div class="overline">FINANCIAL OVERVIEW</div><h3>Финансовый обзор <span class="muted">↗</span></h3></div><div class="period">Последние 30 дней ▾</div></div><div class="metricGrid"><div class="metric"><small>ПРОДАЖИ</small><strong>2 847 320 ₽</strong><span class="up">↗ +12.8%</span></div><div class="metric"><small>К ВЫПЛАТЕ</small><strong>1 928 640 ₽</strong><span>После удержаний</span></div><div class="metric alert"><small>НА ПРОВЕРКУ</small><strong>38 450 ₽</strong><span>↗ 12 операций</span></div></div><div class="chartHeading">Динамика выплат <span>● Продажи　● Выплаты</span></div><svg viewBox="0 0 560 170" class="chart" preserveAspectRatio="none" aria-label="Демонстрационный график"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b66bff" stop-opacity=".22"/><stop offset="1" stop-color="#b66bff" stop-opacity="0"/></linearGradient></defs><g stroke="#e2e7f5" stroke-width="1"><path d="M0 35H560 M0 75H560 M0 115H560 M0 155H560"/></g><path d="M0 125 L35 116 L70 120 L105 90 L140 105 L175 72 L210 83 L245 57 L280 67 L315 45 L350 60 L385 32 L420 43 L455 22 L490 36 L525 12 L560 24 L560 170 L0 170Z" fill="url(#area)"/><path d="M0 125 L35 116 L70 120 L105 90 L140 105 L175 72 L210 83 L245 57 L280 67 L315 45 L350 60 L385 32 L420 43 L455 22 L490 36 L525 12 L560 24" fill="none" stroke="#a460fa" stroke-width="3"/><path d="M0 151 L35 143 L70 147 L105 120 L140 134 L175 109 L210 118 L245 89 L280 101 L315 75 L350 91 L385 63 L420 73 L455 53 L490 69 L525 42 L560 56" fill="none" stroke="#4e87ff" stroke-width="2" stroke-dasharray="6 5"/></svg><div class="previewTable"><div><span>ОПЕРАЦИЯ</span><span>СУММА</span><span>СТАТУС</span></div><div><span>Логистика · 1248</span><b>−1 490 ₽</b><em>Проверить</em></div><div><span>Продажа · 1251</span><b>+4 890 ₽</b><strong>Сверено</strong></div><div><span>Комиссия · 1252</span><b>−840 ₽</b><strong>Сверено</strong></div></div></div><div class="demoBadge">ПРИМЕР ИНТЕРФЕЙСА · ДАННЫЕ ВЫМЫШЛЕНЫ</div></div></section><section class="strip wrap"><span>СОЗДАНО ДЛЯ ПРОДАВЦОВ</span><strong>Wildberries</strong><strong>Ozon</strong><strong>МАЛЫЙ БИЗНЕС</strong><span>01 / 03</span></section><section class="section wrap" id="features"><div class="sectionLabel">01 — ВОЗМОЖНОСТИ</div><div class="sectionHead"><h2>Цифры должны<br><span>работать на вас.</span></h2><p>От выгрузки до конкретных операций. Никаких магических обещаний — прозрачная логика и проверяемые расчёты.</p></div><div class="features"><article class="feature big"><div class="featureIcon">▤</div><h3>Импорт и сопоставление</h3><p>Загружайте CSV/XLSX, сопоставляйте столбцы и анализируйте операции по продажам, комиссиям, логистике, хранению и возвратам.</p><div class="featureMock"><span>report_november.csv</span><b>CSV ↗</b><div>✓ Данные готовы к анализу</div></div></article><article class="feature"><div class="featureIcon">⌁</div><h3>Контроль расхождений</h3><p>Сравнение расчётной и фактической суммы по заданной формуле. Подозрительные строки выделяются для ручной проверки.</p><div class="miniPill">● 12 НА ПРОВЕРКУ</div></article><article class="feature"><div class="featureIcon">↗</div><h3>Аналитика без шума</h3><p>Выручка, комиссии, логистика, удержания и итоговые выплаты — в одной панели с детализацией.</p><div class="miniBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article><article class="feature"><div class="featureIcon">⇩</div><h3>Экспорт для проверки</h3><p>Выгружайте реестр операций в CSV/XLSX и используйте его при разборе начислений и подготовке обращения.</p></article><article class="feature"><div class="featureIcon">◈</div><h3>Отдельные компании</h3><p>Личные кабинеты и разделение данных по организациям. Поддержка пользователей из России и Беларуси.</p></article></div></section><section class="section process" id="how"><div class="wrap"><div class="sectionLabel">02 — ПРОЦЕСС</div><div class="sectionHead"><h2>От отчёта<br><span>до ясности.</span></h2><p>Простой путь от файла до списка операций, которые стоит проверить.</p></div><div class="steps"><div><span>01 /</span><h3>Создайте кабинет</h3><p>Зарегистрируйте компанию, выберите страну и маркетплейс.</p></div><div><span>02 /</span><h3>Загрузите CSV или XLSX</h3><p>Укажите колонки продаж, удержаний и суммы к выплате.</p></div><div><span>03 /</span><h3>Проверьте расчёт</h3><p>Посмотрите итог и выгрузите реестр операций для проверки.</p></div></div></div></section><section class="section wrap" id="pricing"><div class="sectionLabel">03 — ТАРИФЫ</div><div class="sectionHead"><h2>Начните бесплатно.<br><span>Растите без ограничений.</span></h2><p>Платные тарифы запланированы. Сейчас доступен тестовый бесплатный режим; реальные платежи ещё не подключены.</p></div><div class="plans"><article class="plan"><small>FREE</small><h3>0 ₽ <span>/ мес.</span></h3><p>Попробуйте финансовую сверку.</p><ul><li>1 организация</li><li>До 5 сохранённых отчётов</li><li>Импорт CSV и XLSX</li><li>Экспорт результатов</li><li>Сверка банковских выплат и расчётных пачек</li></ul><button class="outline planBtn" data-start>Начать бесплатно</button></article><article class="plan"><div class="planTag">ПЛАНИРУЕТСЯ</div><small>PRO</small><h3>1 990 ₽ <span>/ мес.</span></h3><p>Для активных продавцов.</p><ul><li>Расширенные лимиты</li><li>История и сравнение периодов</li><li>Продвинутая аналитика</li><li>Приоритетный импорт</li></ul><button class="outline planBtn" disabled>Скоро</button></article><article class="plan"><small>BUSINESS</small><h3>4 990 ₽ <span>/ мес.</span></h3><p>Для команд и больших объёмов.</p><ul><li>Несколько организаций</li><li>Командные роли</li><li>Массовая обработка</li><li>Расширенные отчёты</li></ul><button class="outline planBtn" disabled>Скоро</button></article></div></section><section class="cta wrap"><div><div class="eyebrow">ПЕРВЫЙ ШАГ — БЕСПЛАТНО</div><h2>Проверьте свои<br><span>цифры сегодня.</span></h2><p>Начните с CSV или Excel. Не требуется подключение API маркетплейса.</p></div><button class="primary" data-start>Создать кабинет ↗</button></section></main><section id="appScreen" class="appScreen" hidden><aside class="sidebar"><div class="sidebarBrand">S<span>↗</span> <b>SELLERGUARD</b></div><small>РАБОЧЕЕ ПРОСТРАНСТВО</small><button class="side active" data-view="overview">▦　Обзор</button><button class="side" data-view="import">⇧　Импорт отчёта</button><button class="side" data-view="payouts">⇄　Сверка выплат с банком</button><button class="side" data-view="history">▤　История</button><button class="side" data-view="settings">⚙　Организация</button><div class="sideBottom"><span>FREE · BETA</span><button id="logout">Выйти ↗</button></div></aside><div class="workspace"><div class="workHeader"><div><div class="overline">SELLERGUARD / WORKSPACE</div><h2 id="viewTitle">Финансовый обзор</h2></div><div class="workControls"><select id="orgSelect"></select><button class="primary small" id="newReport">+ Новый отчёт</button></div></div><div id="workContent"></div></div></section><div id="authOverlay" class="overlay" hidden><div class="authBox"><button class="close" id="closeAuth">×</button><div class="brand authBrand"><span class="symbol">S<span>↗</span></span> SELLER<span class="lime">GUARD</span></div><h2 id="authTitle">Вход в кабинет</h2><p>Защитите свои финансовые данные.</p><form id="authForm"><label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@company.ru"></label><label>Пароль<input type="password" name="password" minlength="12" required autocomplete="current-password" placeholder="Минимум 12 символов"></label><button class="primary full" type="submit" id="authSubmit">Войти ↗</button></form><p id="authError" class="error"></p><button class="linkButton" id="authToggle">Нет аккаунта? Зарегистрироваться</button></div></div><footer class="footer wrap"><div class="brand">S<span class="lime">↗</span> SELLERGUARD</div><div>Предварительная финансовая аналитика, не юридическое заключение и не гарантия ошибки маркетплейса.</div><div class="footerLinks"><a href="SELLERGUARD-AURORA-DEMO.html">Интерактивное демо</a><a href="/privacy">Конфиденциальность</a><a href="/terms">Условия</a></div><small>© 2026 SELLERGUARD · BETA 1.11</small></footer><div id="toast" role="status" class="toast" hidden></div><div id="previewNotification" role="status" style="display:none;position:fixed;bottom:18px;left:18px;right:18px;max-width:470px;padding:18px;background:#282142;color:white;border:1px solid #866dd3;border-radius:14px;box-shadow:0 14px 50px #0009;z-index:50;font:14px system-ui">Это автономный просмотр на вымышленных данных. Регистрация и загрузка реальных файлов отключены до проверки безопасности и юридических требований.</div><script>
+(function(){const notice=document.getElementById('previewNotification');document.querySelectorAll('#start,#openAuth,[data-start]').forEach(b=>b.addEventListener('click',function(e){e.preventDefault();notice.style.display='block';clearTimeout(window.sgToast);window.sgToast=setTimeout(()=>{notice.style.display='none'},5500)}));})();
+</script></body></html>

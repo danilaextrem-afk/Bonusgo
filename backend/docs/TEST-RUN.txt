@@ -1,0 +1,316 @@
+
+> sellerguard@1.7.0-beta.1 test
+> node --test tests/*.test.js
+
+TAP version 13
+# (node:13517) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: public pages have distinct SEO titles and valid sitemap
+ok 1 - public pages have distinct SEO titles and valid sitemap
+  ---
+  duration_ms: 41.24877
+  type: 'test'
+  ...
+# Subtest: accounts, isolation, preview, persistence, deduplication, exports, deletion
+ok 2 - accounts, isolation, preview, persistence, deduplication, exports, deletion
+  ---
+  duration_ms: 285.679362
+  type: 'test'
+  ...
+# Subtest: ledger preserves cents and does not infer debt
+ok 3 - ledger preserves cents and does not infer debt
+  ---
+  duration_ms: 3.169369
+  type: 'test'
+  ...
+# Subtest: security: unauthenticated / wrong origin / illegal currency / malformed XLSX
+ok 4 - security: unauthenticated / wrong origin / illegal currency / malformed XLSX
+  ---
+  duration_ms: 5.823828
+  type: 'test'
+  ...
+# Subtest: legal disclosures are separate, noindex pages rather than the homepage
+ok 5 - legal disclosures are separate, noindex pages rather than the homepage
+  ---
+  duration_ms: 4.065062
+  type: 'test'
+  ...
+# Subtest: CSRF Host-header spoofing does not authorize foreign origin
+ok 6 - CSRF Host-header spoofing does not authorize foreign origin
+  ---
+  duration_ms: 2.118261
+  type: 'test'
+  ...
+# Subtest: review history persists with audit trail, isolates tenants and exports
+ok 7 - review history persists with audit trail, isolates tenants and exports
+  ---
+  duration_ms: 22.587206
+  type: 'test'
+  ...
+# Subtest: bank payout comparison: exact IDs, export, access checks, and no server persistence
+ok 8 - bank payout comparison: exact IDs, export, access checks, and no server persistence
+  ---
+  duration_ms: 18.199266
+  type: 'test'
+  ...
+# Subtest: grouped bank reconciliations require consent, correctly sum installments and stay tenant isolated
+ok 9 - grouped bank reconciliations require consent, correctly sum installments and stay tenant isolated
+  ---
+  duration_ms: 13.184455
+  type: 'test'
+  ...
+# Subtest: bank payout API refuses files above its 2.4 MB per-source limit
+ok 10 - bank payout API refuses files above its 2.4 MB per-source limit
+  ---
+  duration_ms: 49.976242
+  type: 'test'
+  ...
+# Subtest: export verifiable evidence for a report, exclude unauthorized organizations
+ok 11 - export verifiable evidence for a report, exclude unauthorized organizations
+  ---
+  duration_ms: 9.748729
+  type: 'test'
+  ...
+# Subtest: delete account requires password and removes active data and sessions
+ok 12 - delete account requires password and removes active data and sessions
+  ---
+  duration_ms: 80.122914
+  type: 'test'
+  ...
+# Subtest: public demo has working analysis powered by the same reconciliation engine, without auth
+ok 13 - public demo has working analysis powered by the same reconciliation engine, without auth
+  ---
+  duration_ms: 12.043817
+  type: 'test'
+  ...
+# Subtest: offline evidence integrity verification and original file match
+ok 14 - offline evidence integrity verification and original file match
+  ---
+  duration_ms: 1.53562
+  type: 'test'
+  ...
+# Subtest: exact transfer IDs match; cents remain integer
+ok 15 - exact transfer IDs match; cents remain integer
+  ---
+  duration_ms: 8.832894
+  type: 'test'
+  ...
+# Subtest: unmatched IDs do not invent debt and do not affect totals
+ok 16 - unmatched IDs do not invent debt and do not affect totals
+  ---
+  duration_ms: 0.543961
+  type: 'test'
+  ...
+# Subtest: duplicate identifiers are ambiguous rather than joined or double-counted
+ok 17 - duplicate identifiers are ambiguous rather than joined or double-counted
+  ---
+  duration_ms: 0.473756
+  type: 'test'
+  ...
+# Subtest: missing IDs and invalid monetary values produce issues
+ok 18 - missing IDs and invalid monetary values produce issues
+  ---
+  duration_ms: 0.33751
+  type: 'test'
+  ...
+# Subtest: invalid mapping and mixed currencies are rejected
+ok 19 - invalid mapping and mixed currencies are rejected
+  ---
+  duration_ms: 0.829773
+  type: 'test'
+  ...
+# Subtest: export CSV safely quotes untrusted transfer IDs and preserves negative amounts
+ok 20 - export CSV safely quotes untrusted transfer IDs and preserves negative amounts
+  ---
+  duration_ms: 1.520257
+  type: 'test'
+  ...
+# Subtest: normalize whitespace and unicode only; never silently join different IDs
+ok 21 - normalize whitespace and unicode only; never silently join different IDs
+  ---
+  duration_ms: 0.350449
+  type: 'test'
+  ...
+# Subtest: source line numbers remain correct after quoted multiline fields
+ok 22 - source line numbers remain correct after quoted multiline fields
+  ---
+  duration_ms: 0.132801
+  type: 'test'
+  ...
+# Subtest: grouped mode requires explicit confirmation of a shared settlement identifier
+ok 23 - grouped mode requires explicit confirmation of a shared settlement identifier
+  ---
+  duration_ms: 0.405873
+  type: 'test'
+  ...
+# Subtest: one marketplace settlement can be paid in multiple bank installments
+ok 24 - one marketplace settlement can be paid in multiple bank installments
+  ---
+  duration_ms: 1.09215
+  type: 'test'
+  ...
+# Subtest: bank settlement can represent several distinct marketplace accrual lines
+ok 25 - bank settlement can represent several distinct marketplace accrual lines
+  ---
+  duration_ms: 0.226052
+  type: 'test'
+  ...
+# Subtest: potential partial settlement is a warning, not a proven debt
+ok 26 - potential partial settlement is a warning, not a proven debt
+  ---
+  duration_ms: 0.200984
+  type: 'test'
+  ...
+# Subtest: same ID and amount repeated in one file remains ambiguous under group mode
+ok 27 - same ID and amount repeated in one file remains ambiguous under group mode
+  ---
+  duration_ms: 0.21202
+  type: 'test'
+  ...
+# Subtest: invalid amount alongside valid matching ID cannot produce a false complete match
+ok 28 - invalid amount alongside valid matching ID cannot produce a false complete match
+  ---
+  duration_ms: 0.299032
+  type: 'test'
+  ...
+# Subtest: safe-integer overflow in explicit group totals fails closed
+ok 29 - safe-integer overflow in explicit group totals fails closed
+  ---
+  duration_ms: 0.223958
+  type: 'test'
+  ...
+# Subtest: group exports preserve source line counts and plain numeric negatives
+ok 30 - group exports preserve source line counts and plain numeric negatives
+  ---
+  duration_ms: 0.204779
+  type: 'test'
+  ...
+# Subtest: bank and payout rows with explicit currency mismatch never produce a false matched sum
+ok 31 - bank and payout rows with explicit currency mismatch never produce a false matched sum
+  ---
+  duration_ms: 0.296899
+  type: 'test'
+  ...
+# Subtest: guess real and generic WB headers
+ok 32 - guess real and generic WB headers
+  ---
+  duration_ms: 3.0186
+  type: 'test'
+  ...
+# Subtest: marketplace does not invent payout discrepancy
+ok 33 - marketplace does not invent payout discrepancy
+  ---
+  duration_ms: 4.152794
+  type: 'test'
+  ...
+# Subtest: ledger mode calculates exact minor units
+ok 34 - ledger mode calculates exact minor units
+  ---
+  duration_ms: 0.571473
+  type: 'test'
+  ...
+# Subtest: bad values reject row, do not silently become zero
+ok 35 - bad values reject row, do not silently become zero
+  ---
+  duration_ms: 1.707009
+  type: 'test'
+  ...
+# Subtest: duplicate identical rows are flagged, different operations same order are not
+ok 36 - duplicate identical rows are flagged, different operations same order are not
+  ---
+  duration_ms: 1.650774
+  type: 'test'
+  ...
+# Subtest: missing payout is unverified
+ok 37 - missing payout is unverified
+  ---
+  duration_ms: 1.069977
+  type: 'test'
+  ...
+# Subtest: CSV export protects formula injection
+ok 38 - CSV export protects formula injection
+  ---
+  duration_ms: 1.789244
+  type: 'test'
+  ...
+# Subtest: quoted multiline CSV fields parsed correctly
+ok 39 - quoted multiline CSV fields parsed correctly
+  ---
+  duration_ms: 0.17154
+  type: 'test'
+  ...
+# Subtest: invalid or reused mapping rejected
+ok 40 - invalid or reused mapping rejected
+  ---
+  duration_ms: 0.827129
+  type: 'test'
+  ...
+# Subtest: operation classification
+ok 41 - operation classification
+  ---
+  duration_ms: 0.43647
+  type: 'test'
+  ...
+# Subtest: currency parsing exact cents & cp1251
+ok 42 - currency parsing exact cents & cp1251
+  ---
+  duration_ms: 0.453225
+  type: 'test'
+  ...
+# Subtest: CSV separator detection ignores quoted punctuation and decimal commas
+ok 43 - CSV separator detection ignores quoted punctuation and decimal commas
+  ---
+  duration_ms: 0.835111
+  type: 'test'
+  ...
+# Subtest: CSV rejects duplicate headers instead of silently using first
+ok 44 - CSV rejects duplicate headers instead of silently using first
+  ---
+  duration_ms: 0.307835
+  type: 'test'
+  ...
+# Subtest: money parser does not silently round third decimal digit
+ok 45 - money parser does not silently round third decimal digit
+  ---
+  duration_ms: 0.201264
+  type: 'test'
+  ...
+# Subtest: CSV export retains numeric negative values
+ok 46 - CSV export retains numeric negative values
+  ---
+  duration_ms: 0.941683
+  type: 'test'
+  ...
+# Subtest: suspected duplicates stay visible and never masquerade as confirmed errors
+ok 47 - suspected duplicates stay visible and never masquerade as confirmed errors
+  ---
+  duration_ms: 1.065029
+  type: 'test'
+  ...
+# Subtest: explicit currency column: mixed RUB/BYN rows are excluded rather than silently summed
+ok 48 - explicit currency column: mixed RUB/BYN rows are excluded rather than silently summed
+  ---
+  duration_ms: 0.688049
+  type: 'test'
+  ...
+# Subtest: public showcase mode safely rejects every account/upload endpoint but serves actual synthetic analysis
+ok 49 - public showcase mode safely rejects every account/upload endpoint but serves actual synthetic analysis
+  ---
+  duration_ms: 189.438806
+  type: 'test'
+  ...
+# Subtest: static preview keeps AURORA design and safe offline demo, with links resolving locally
+ok 50 - static preview keeps AURORA design and safe offline demo, with links resolving locally
+  ---
+  duration_ms: 40.162034
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 673.00377

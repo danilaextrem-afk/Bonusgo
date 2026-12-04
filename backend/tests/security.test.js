@@ -1,0 +1,43 @@
+import test,{after} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm} from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+const dir=await mkdtemp(path.join(os.tmpdir(),'sellerguard-security-'));
+process.env.DB_PATH=path.join(dir,'security.sqlite');
+process.env.NODE_ENV='test';
+const {server,db}=await import('../server.js');
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const origin=`http://127.0.0.1:${server.address().port}`;
+after(async()=>{await new Promise(resolve=>server.close(resolve));db.close();await rm(dir,{recursive:true,force:true})});
+const call=async(route,options={},cookie='')=>{
+ const res=await fetch(origin+route,{redirect:'manual',...options,headers:{...(cookie?{cookie}:{}),...(options.body?{'content-type':'application/json'}:{}),...(options.headers||{})}});
+ const contentType=res.headers.get('content-type')||'';const body=contentType.includes('application/json')?await res.json():await res.arrayBuffer();return {status:res.status,headers:res.headers,body};
+};
+
+test('account security: revoke other sessions, password rotation, invalid credentials and CSRF',async()=>{
+ const email='session-controls@example.org',originalPassword='SecureInitialPassword123!',updatedPassword='SecureUpdatedPassword456!';
+ let r=await call('/api/auth/register',{method:'POST',body:JSON.stringify({email,password:originalPassword})});assert.equal(r.status,201);
+ const login=async(password)=>{const x=await call('/api/auth/login',{method:'POST',body:JSON.stringify({email,password})});return x};
+ let a=await login(originalPassword);assert.equal(a.status,200);const main=a.headers.get('set-cookie').split(';')[0];
+ let b=await login(originalPassword);assert.equal(b.status,200);const secondary=b.headers.get('set-cookie').split(';')[0];
+ r=await call('/api/security/sessions',{},main);assert.equal(r.status,200);assert.equal(r.body.activeCount,2);
+ r=await call('/api/security/sessions',{},secondary);assert.equal(r.status,200);assert.equal(r.body.activeCount,2);
+ r=await call('/api/security/sessions');assert.equal(r.status,401);
+ r=await call('/api/security/revoke-other-sessions',{method:'POST',headers:{origin:'https://fake.example'},body:JSON.stringify({password:originalPassword})},main);assert.equal(r.status,403);
+ r=await call('/api/security/revoke-other-sessions',{method:'POST',body:JSON.stringify({password:'incorrect'})},main);assert.equal(r.status,403);
+ r=await call('/api/security/sessions',{},secondary);assert.equal(r.status,200);
+ r=await call('/api/security/revoke-other-sessions',{method:'POST',body:JSON.stringify({password:originalPassword})},main);assert.equal(r.status,200);assert.equal(r.body.revoked,1);
+ r=await call('/api/security/sessions',{},secondary);assert.equal(r.status,401);
+ r=await call('/api/security/sessions',{},main);assert.equal(r.status,200);assert.equal(r.body.activeCount,1);
+ a=await login(originalPassword);assert.equal(a.status,200);const third=a.headers.get('set-cookie').split(';')[0];
+ r=await call('/api/security/change-password',{method:'POST',body:JSON.stringify({currentPassword:'wrong',newPassword:updatedPassword})},main);assert.equal(r.status,403);
+ r=await call('/api/security/change-password',{method:'POST',body:JSON.stringify({currentPassword:originalPassword,newPassword:originalPassword})},main);assert.equal(r.status,400);
+ r=await call('/api/security/change-password',{method:'POST',body:JSON.stringify({currentPassword:originalPassword,newPassword:'short'})},main);assert.equal(r.status,400);
+ r=await call('/api/security/change-password',{method:'POST',body:JSON.stringify({currentPassword:originalPassword,newPassword:updatedPassword})},main);assert.equal(r.status,200);assert.equal(r.body.changed,true);
+ r=await call('/api/security/sessions',{},third);assert.equal(r.status,401);
+ r=await call('/api/security/sessions',{},main);assert.equal(r.status,200);assert.equal(r.body.activeCount,1);
+ a=await login(originalPassword);assert.equal(a.status,401);
+ a=await login(updatedPassword);assert.equal(a.status,200);
+ assert.equal(db.prepare('SELECT COUNT(*) AS n FROM audit_events WHERE user_id=(SELECT id FROM users WHERE email=?) AND action IN (?,?)').get(email,'change_password','revoke_other_sessions').n,2);
+});

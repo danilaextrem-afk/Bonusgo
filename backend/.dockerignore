@@ -1,0 +1,9 @@
+.git
+node_modules
+data/*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.zip
+preview-*.png
+.DS_Store

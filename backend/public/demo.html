@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0c27">
+<meta name="description" content="Попробуйте SELLERGUARD без регистрации: настоящий демонстрационный анализ операций и сверка выплат Wildberries и банка.">
+<title>Интерактивное демо SELLERGUARD — финансовый контроль селлера</title>
+<link rel="canonical" href="/demo"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo.css"><link rel="stylesheet" href="/demo-premium.css">
+<script type="module" src="/demo.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="leftnav" aria-label="Навигация демо">
+ <a href="/" class="logotype"><span class="logoMark">S<span>↗</span></span><span>SELLER<span class="accent">GUARD</span><small>FINANCIAL INTELLIGENCE</small></span></a>
+ <div class="navTitle">WORKSPACE <span>/ DEMO</span></div>
+ <nav class="demoNav" aria-label="Разделы">
+  <button type="button" class="navItem active" data-panel="overview"><span class="navIcon">▦</span>Обзор <span class="key">01</span></button>
+  <button type="button" class="navItem" data-panel="review"><span class="navIcon">≡</span>Контроль операций <span class="key">02</span></button>
+  <button type="button" class="navItem" data-panel="payouts"><span class="navIcon">⇆</span>Сверка выплат <span class="key">03</span></button>
+ </nav>
+ <div class="navTitle navTools">ИНСТРУМЕНТЫ</div>
+ <a class="navItem linknav" href="/tools/margin"><span class="navIcon">⌗</span>Калькулятор маржи <span class="key">↗</span></a>
+ <div class="navBottom"><div class="sensor"><span class="sensorDot"></span><span>Демо-сервер <b id="healthLabel">Подключаемся</b></span></div><div class="release">SELLERGUARD 1.6 / PUBLIC DEMO</div><a class="bottomLink" href="/">← На главный сайт</a></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="breadcrumbs">SELLERGUARD <span>/</span> ДЕМОНСТРАЦИЯ <span>/</span> <b id="breadActive">ОБЗОР</b></div><div class="topActions"><span class="demoPill"><i></i> ИНТЕРАКТИВНОЕ ДЕМО</span><a class="outlineBtn topLogin" href="/app">Личный кабинет <span>↗</span></a></div></header>
+<div class="content">
+ <div class="noticeLine"><span class="noticeIcon">i</span><div><b>Демонстрационные данные.</b> Все суммы, заказы и переводы вымышлены. Они рассчитываются действующим финансовым движком сервиса, но не являются результатами настоящего продавца.</div><button id="closeNotice" aria-label="Закрыть уведомление" type="button">×</button></div>
+ <div class="pageHeader"><div><div class="overline">WB × OZON · FINANCIAL INTELLIGENCE <span>—</span> 001</div><h1 id="pageTitle">Финансы под <span>контролем.</span></h1><p id="pageSubtitle">Прозрачный разбор отчётов. Никаких выдуманных долгов — только проверяемые операции и арифметика.</p></div><div class="pageAction"><button type="button" id="downloadReport" class="outlineBtn">↧ <span>Скачать протокол JSON</span></button><a href="/app" class="mainBtn">Проверить свой отчёт <span>↗</span></a></div></div>
+ <div class="screen" id="overviewPanel">
+  <div class="sectionHead"><div><span class="sectionIndex">01 / 04</span><h2>Ключевые показатели <span class="soft">/ DEMO</span></h2></div><span class="sectionAside">Образец отчёта Wildberries · ноябрь 2026</span></div>
+  <div class="statGrid" id="overviewMetrics"><div class="statCell loading">Загрузка финансовых показателей…</div></div>
+  <div class="splitGrid">
+   <section class="glass chartCard"><div class="cardHeading"><div><small>01 — REVENUE PATTERN</small><h3>Продажи по операциям</h3></div><span class="legend"><i></i> Суммы из демо-файла</span></div><div id="salesChart" class="bars" aria-label="График продаж"></div><div class="axisHint"><span>Первые операции</span><span>Последние операции</span></div></section>
+   <section class="glass insightCard"><div class="cardHeading"><div><small>02 — CONTROL SIGNALS</small><h3>Сигналы внимания</h3></div><span class="orangePoint">● REVIEW</span></div><div id="signals"><p class="placeholder">Анализируем демо-данные…</p></div><button type="button" class="subLink" data-goto="review">Открыть полный реестр <span>↗</span></button></section>
+  </div>
+  <div class="sectionHead compact"><div><span class="sectionIndex">02 / 04</span><h2>Работа с файлами</h2></div></div>
+  <div class="workflowGrid"><div class="workflow"><div class="workIcon">01</div><h3>Загрузите отчёт</h3><p>CSV или Excel. Укажите колонки и источник данных.</p></div><div class="workflow"><div class="workIcon">02</div><h3>Сопоставьте суммы</h3><p>Отдельная логика операций и банковских выплат.</p></div><div class="workflow"><div class="workIcon">03</div><h3>Проверьте сигналы</h3><p>Прозрачные причины и возможность экспорта.</p></div></div>
+ </div>
+ <div class="screen" id="reviewPanel" hidden>
+  <div class="sectionHead"><div><span class="sectionIndex">02 / 04</span><h2>Реестр операций <span class="soft">/ WILDBERRIES</span></h2></div><a href="/demo-operations.csv" download class="textLink">↧ Исходный демо-CSV</a></div>
+  <div class="infoCard"><div class="infoMark">⌕</div><p>Автоматически отмечаем аномалии в конкретных строках. <b>Сигнал ≠ доказанный долг.</b> Проверьте договор, периоды расчётов и первичные документы.</p></div>
+  <div class="tableCard"><div class="tableToolbar"><div class="chips" role="group" aria-label="Фильтр операций"><button type="button" class="chip selected" data-filter="all">Все операции <span id="allCount">—</span></button><button type="button" class="chip" data-filter="review">На проверку <span id="flagCount">—</span></button><button type="button" class="chip" data-filter="sale">Продажи</button></div><label class="search"><span>⌕</span><input id="rowSearch" type="search" placeholder="Поиск заказа…" aria-label="Поиск по номеру заказа"></label></div><div class="tableScroll"><table><thead><tr><th>ЗАКАЗ / ОПЕРАЦИЯ</th><th>КАТЕГОРИЯ</th><th>ПРОДАЖИ</th><th>КОМИССИЯ</th><th>К ВЫПЛАТЕ</th><th>СТАТУС</th></tr></thead><tbody id="operationRows"><tr><td colspan="6">Загрузка…</td></tr></tbody></table></div><div class="tableFoot"><span id="tableCount">Операции из демонстрационного файла</span><span>Для деталей нажмите на строку</span></div></div>
+ </div>
+ <div class="screen" id="payoutsPanel" hidden>
+  <div class="sectionHead"><div><span class="sectionIndex">03 / 04</span><h2>Реестр ↔ банк <span class="soft">/ СВЕРКА</span></h2></div><span class="sectionAside">Только общие идентификаторы</span></div>
+  <div class="infoCard"><div class="infoMark">!</div><p>Сверка выполняется только по указанному общему ID перевода или расчётной пачки. <b>Частичная выплата — гипотеза, а не доказательство задолженности.</b></p></div>
+  <div class="modeSwitcher" role="group" aria-label="Режим сверки"><button type="button" class="modeButton selected" data-mode="exact"><span>01</span> Точные ID</button><button type="button" class="modeButton" data-mode="grouped"><span>02</span> Групповые выплаты</button></div>
+  <div class="payoutMetrics" id="payoutMetrics"></div>
+  <div class="tableCard"><div class="tableToolbar"><div><small class="tableOverline">SOURCE RECONCILIATION</small><h3 id="payoutLabel">Сопоставление по ID перевода</h3></div><button type="button" class="outlineBtn mini" id="exportPayoutCsv">↧ CSV результата</button></div><div class="tableScroll"><table><thead><tr><th>ID ПЕРЕВОДА / ГРУППЫ</th><th>РЕЕСТР</th><th>БАНК</th><th>РАЗНИЦА</th><th>СТАТУС</th></tr></thead><tbody id="payoutRows"><tr><td colspan="5">Загрузка…</td></tr></tbody></table></div><div class="tableFoot"><span id="payoutFoot">Разница считается только для однозначных пар</span><span>Неоднозначные строки исключаются из итогов</span></div></div>
+ </div>
+ <div class="bottomCta"><div><span class="overline">READY FOR YOUR REAL DATA?</span><h2>Дальше — ваши цифры.</h2><p>Личный кабинет доступен в тестовом режиме. Не загружайте реальные конфиденциальные данные до запуска защищённой инфраструктуры.</p></div><a href="/app" class="mainBtn">Создать аккаунт <span>↗</span></a></div>
+ <footer class="pageFooter"><span>© 2026 SELLERGUARD · PUBLIC DEMO</span><span>Аналитика для принятия решений, не бухгалтерская экспертиза.</span><div><a href="/privacy">Приватность</a><a href="/terms">Условия</a></div></footer>
+</div></main>
+</div>
+<div role="status" id="toast" class="toast" hidden></div>
+</body>
+</html>

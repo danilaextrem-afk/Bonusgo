@@ -1,0 +1,3 @@
+# v1.25 — HTTPS proxy security headers (offline)
+
+The generated `SECURITY_HEADERS_REFERENCE.json` is a reference **not an applied deployment configuration**. Object Storage static hosting does not prove these headers are present. The existing HTML CSP meta cannot enforce `frame-ancestors`; only a real HTTP response header can. Per-page inline-script hashes differ: do not apply the homepage CSP globally. At an authorized HTTPS proxy, configure frame-ancestors and page-specific script hashes, then inspect actual network responses before going live. HSTS is intended only for the approved HTTPS hostname; do not enable `includeSubDomains` without auditing subdomains. No cloud calls, paid services, real data, or keys are required for this stage.
