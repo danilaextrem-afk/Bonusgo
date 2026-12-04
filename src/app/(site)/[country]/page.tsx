@@ -55,14 +55,14 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
               Бонусная карта <span className="glow-text">в телефоне клиента</span>, без приложения
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-              Клиент сканирует QR у кассы, копит штампы и возвращается за наградой. Каждое начисление подтверждает ваш сотрудник, поэтому накрутить бонусы нельзя.
+              Клиент сканирует QR у кассы, копит штампы и возвращается за наградой. Каждое начисление подтверждает ваш сотрудник: это снижает риск накруток.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={cta} className="btn-primary !px-6 !py-3.5 text-base">Создать карту бесплатно</Link>
               <Link href={`${b}/demo`} className="btn-ghost !px-6 !py-3.5 text-base">Посмотреть пример</Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-              {["Бесплатный тариф", "Клиенту не нужно приложение", "Для малого бизнеса"].map((t) => (
+              {["7 дней TOP для новых бизнес-аккаунтов", "Без карты и автосписаний", "Клиенту не нужно приложение"].map((t) => (
                 <li key={t} className="flex items-center gap-2"><Icon name="check" size={16} className="text-neon" />{t}</li>
               ))}
             </ul>
@@ -111,6 +111,16 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
         </ul>
       </Section>
 
+      <Section id="primery" eyebrow="Примеры использования" title="Настройте награду под свой бизнес" intro="Иллюстративные сценарии, а не отзывы или обещания роста продаж.">
+        <ul className="grid gap-4 md:grid-cols-3">
+          {[
+            { title: "Кофейня", text: "Шесть оплаченных напитков — следующий в подарок. Кассир начисляет штамп после покупки." },
+            { title: "Барбершоп", text: "Награда за повторные визиты: создайте карту со штампами и предложите скидку по достижении цели." },
+            { title: "Автомойка", text: "Настройте программу баллов или штампов за визиты и показывайте клиенту прогресс в его карте." },
+          ].map((item) => <li key={item.title} className="card"><h3 className="font-semibold text-text">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p></li>)}
+        </ul>
+      </Section>
+
       <Section id="tarify" eyebrow="Тарифы" title="Начните бесплатно, растите по мере необходимости">
         <PricingCards country={c} />
         <p className="mt-5 text-sm text-muted">
@@ -138,7 +148,7 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
       </Section>
 
       <Section id="faq" eyebrow="FAQ" title="Частые вопросы">
-        <div className="max-w-3xl"><Faq items={generalFaq(c).slice(0, 6)} /></div>
+        <div className="max-w-3xl"><Faq items={generalFaq(c).slice(0, 7)} /></div>
         <p className="mt-5 text-sm"><Link href={`${b}/faq`} className="inline-flex min-h-10 items-center font-semibold text-neon hover:underline">Все вопросы и ответы →</Link></p>
       </Section>
 
@@ -147,7 +157,7 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
           <div className="relative overflow-hidden rounded-3xl border border-neon/30 bg-surface p-8 text-center sm:p-14">
             <div aria-hidden="true" className="absolute inset-0 -z-0 bg-[radial-gradient(50%_80%_at_50%_0%,rgba(57,255,136,0.14),transparent)]" />
             <h2 className="relative text-2xl font-extrabold text-text sm:text-4xl">Запустите бонусную карту сегодня</h2>
-            <p className="relative mx-auto mt-3 max-w-xl text-muted">Создайте программу за несколько минут. Бесплатный тариф, оплата не нужна.</p>
+            <p className="relative mx-auto mt-3 max-w-xl text-muted">Создайте первую компанию и получите предусмотренные для новых бизнес-аккаунтов 7 дней TOP. Без привязки карты и автоматических списаний.</p>
             <div className="relative mt-7"><Link href={cta} className="btn-primary !px-7 !py-3.5 text-base">Создать карту бесплатно</Link></div>
           </div>
         </div>
