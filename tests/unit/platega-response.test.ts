@@ -22,13 +22,21 @@ describe("Platega checkout response parsing", () => {
   });
 });
 
-describe("Platega checkout redirect allowlist", () => {
-  it("accepts the official HTTPS checkout URL", () => {
+describe("Platega authenticated checkout redirect validation", () => {
+  it("accepts HTTPS checkout URL supplied by the provider", () => {
     expect(parsePlategaCheckoutUrl("https://pay.platega.io/checkout?transaction=abc"))
       .toBe("https://pay.platega.io/checkout?transaction=abc");
   });
 
+  it("accepts a new public DNS checkout domain returned by the authenticated API", () => {
+    expect(parsePlategaCheckoutUrl("https://new-checkout.example.com/?qrsbp=1"))
+      .toBe("https://new-checkout.example.com/?qrsbp=1");
+  });
+
   it.each([
+    "https://127.0.0.1/checkout",
+    "https://[::1]/checkout",
+    "https://merchant.local/checkout",
     "http://pay.platega.io/checkout",
     "https://pay.platega.io.evil.example/",
     "https://evil.example/",
