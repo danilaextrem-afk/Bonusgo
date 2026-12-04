@@ -43,7 +43,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
       <Link href="/" className="mb-6 inline-flex min-h-10 items-center self-start text-2xl font-extrabold tracking-tight"><span className="glow-text">QR</span>onus</Link>
       <div className="card">
         <h1 className="mb-1 text-xl font-bold">Регистрация</h1>
-        <p className="mb-4 text-sm text-muted">{role === "business" ? "Создайте бонусную карту для своего заведения." : "Копите бонусы в любимых заведениях."}</p>
+        <p className="mb-4 text-sm text-muted">{role === "business" ? "Создайте бонусную карту для своего заведения. Новым бизнес-аккаунтам — 7 дней TOP бесплатно при создании первой компании, без автосписаний." : "Копите бонусы в любимых заведениях."}</p>
         <div className="mb-4 flex gap-1 rounded-2xl border border-line bg-surface-2 p-1">
           {tab("business", "Я бизнес")}
           {tab("customer", "Я клиент")}

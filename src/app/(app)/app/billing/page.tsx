@@ -46,6 +46,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
           <Notice tone="warn">Оплата в BYN появится после подключения платёжного провайдера. Цены ниже ориентировочные и подтверждаются при запуске оплаты.</Notice>
         )}
 
+        <p className="text-sm text-muted">Пробный доступ TOP предоставляется новым бизнес-аккаунтам на 7 дней без оплаты и автоматического продления.</p>
         <div className="card space-y-4">
           <h2 className="font-semibold">Использование</h2>
           <UsageBar label="Заведения" used={usage.venues} limit={usage.limits.venues} />

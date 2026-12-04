@@ -17,6 +17,7 @@ export function priceLabel(cp: CP, plan: PlanId): string {
 export function PricingCards({ country }: { country: CP }) {
   return (
     <div className="grid gap-4 md:grid-cols-3">
+      <p className="md:col-span-3 rounded-xl border border-neon/40 bg-neon/5 p-4 text-sm text-text"><strong>7 дней TOP бесплатно</strong> для новых бизнес-аккаунтов при создании первой компании. Без карты и автосписаний; после окончания действует FREE, если не куплен тариф.</p>
       {PLANS.map((p) => {
         const limits = PLAN_LIMITS[p.id];
         return (
