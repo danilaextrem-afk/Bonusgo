@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import worker from './worker.mjs';
+import { checkPlategaAuthorization } from './provider-check.mjs';
 
 const port = Number(process.env.PORT ?? '10000');
 const origin = new URL(process.env.RENDER_EXTERNAL_URL ?? 'http://localhost:' + port).origin;
@@ -34,3 +35,4 @@ const server = createServer(async (req, res) => {
   }
 });
 server.listen(port, '0.0.0.0');
+void checkPlategaAuthorization().then(status=>{ if(status!==null) console.info('[sg-platega-auth-check] '+status); });
