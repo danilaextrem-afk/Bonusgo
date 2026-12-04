@@ -112,9 +112,9 @@ function templateHtml(md) {
 for (const [route, kind, title] of [['/privacy/', 'privacy', 'Политика конфиденциальности'], ['/terms/', 'terms', 'Пользовательское соглашение']]) {
   const prior = assets[route][1];
   const body = templateHtml(await readFile('platega-' + kind + '.md', 'utf8'));
-  const note = '<hr><h2>Дополнительная информация SellerGuard</h2><p>Обязательные права по применимому законодательству сохраняются. Ниже описаны действующие ограничения и фактическая работа сервиса; платные услуги пока не подключены.</p>';
-  assets[route][1] = prior.replace(/<title>[^<]+<\/title>/, '<title>' + title + ' — SELLERGUARD</title>').replace(/<h1>[^<]+<\/h1>/, '<h1>' + title + '</h1>' + body + note);
-  assert(assets[route][1].includes('02.12.2026'));
+  const note = '';
+  assets[route][1] = prior.replace(/<title>[^<]+<\/title>/, '<title>' + title + ' — SELLERGUARD</title>').replace(/<h1>[^<]+<\/h1>[\s\S]*?<\/main>/, '<h1>' + title + '</h1>' + body + note + '</main>');
+  assert(assets[route][1].includes('4 декабря 2026 г.'));
 }
 const infoLinks = '<nav aria-label="Инфо и документы" style="padding:16px;text-align:center"><strong>Инфо</strong> · <a href="/privacy/">Политика конфиденциальности</a> · <a href="/terms/">Пользовательское соглашение</a></nav>';
 for (const [route, value] of Object.entries(assets)) {
