@@ -16,6 +16,7 @@ import { parsePlategaCheckoutResponse, parsePlategaCheckoutUrl } from "./platega
 // Credentials must never be sent to a configurable/third-party hostname.
 const BASE = "https://app.platega.io";
 export const PLATEGA_MAX_MINOR = 10_000_00;
+const PAYER_ID = /^[A-Za-z0-9_-]{22}$/; // Matches createId() in src/server/id.ts.
 const ALLOWED_METHODS = new Set([2]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const plategaLiveReady = () => plategaReadiness(process.env).ready;
@@ -51,7 +52,7 @@ export const platega: PaymentProvider = {
     if (!plategaLiveReady()) throw new PaymentError("Platega пока не готова к приёму реальных платежей", "provider_not_ready");
     if (payment.currency !== "RUB" || !Number.isSafeInteger(payment.amountMinor) || payment.amountMinor <= 0 || payment.amountMinor > PLATEGA_MAX_MINOR)
       throw new PaymentError("Максимальная сумма одного платежа Platega — 10 000 ₽", "platega_amount_limit");
-    if (!payer || !UUID.test(payer.id) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payer.email))
+    if (!payer || !PAYER_ID.test(payer.id) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payer.email))
       throw new PaymentError("Нужен email владельца для оформления платежа", "payer_contact_required");
     const res = await fetch(`${BASE}/transaction/process`, {
       method: "POST",
