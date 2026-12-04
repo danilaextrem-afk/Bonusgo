@@ -14,14 +14,15 @@ const env={PLATEGA_MERCHANT_ID:'synthetic-merchant',PLATEGA_SECRET:'synthetic-se
 const headers=new Headers({'X-MerchantId':env.PLATEGA_MERCHANT_ID,'X-Secret':env.PLATEGA_SECRET});
 const response=(data,status=200)=>new Response(JSON.stringify(data),{status});
 async function fixture(fn,{trial=false}={}){
- const dir=await mkdtemp(join(tmpdir(),'sg-billing-')),db=await openSqliteStorage(join(dir,'db.sqlite'));
+ const dir=await mkdtemp(join(tmpdir(),'sg-billing-')),dbPath=join(dir,'db.sqlite');
+ let db=await openSqliteStorage(dbPath);
  const tenant=createSqliteRepository(db,{trials:trial});
  const now=new Date().toISOString();
  for(const [id,oid,email,country] of [[user,org,'first@example.test','RU'],[other,otherOrg,'other@example.test','BY']]){
   tenant.registerAccount({id,email,passwordHash:'synthetic',created:now});
   tenant.createOrganization(id,{id:oid,name:'Shop',country,created:now});
  }
- const repo=createBillingRepository(db);let transaction,checkouts=0,queries=0,networkError=false,badAmount=false;
+ let repo=createBillingRepository(db);let transaction,checkouts=0,queries=0,networkError=false,badAmount=false;
  const adapter=createPlategaAdapter({env,fetchImpl:async(url,opts)=>{
   if(opts.method==='POST'){
    checkouts++;const body=JSON.parse(opts.body);
@@ -34,9 +35,15 @@ async function fixture(fn,{trial=false}={}){
   if(!transaction)return response({},404);
   return response(badAmount?{...transaction,paymentDetails:{...transaction.paymentDetails,amount:1}}:transaction);
  }});
- const service=createBillingService(repo,adapter);
- try{await fn({db,tenant,repo,service,adapter,transaction:()=>transaction,counts:()=>({checkouts,queries}),status:s=>transaction.status=s,networkError:()=>networkError=true,badAmount:b=>badAmount=b});}
- finally{db.close();await rm(dir,{recursive:true,force:true});}
+ let service=createBillingService(repo,adapter);
+ const reopen=async()=>{
+  db.close();db=null;
+  db=await openSqliteStorage(dbPath);
+  repo=createBillingRepository(db);
+  service=createBillingService(repo,adapter);
+ };
+ try{await fn({get db(){return db;},tenant,get repo(){return repo;},get service(){return service;},reopen,adapter,transaction:()=>transaction,counts:()=>({checkouts,queries}),status:s=>transaction.status=s,networkError:()=>networkError=true,badAmount:b=>badAmount=b});}
+ finally{db?.close();await rm(dir,{recursive:true,force:true});}
 }
 test('creates stored order once; confirms only after API and expires; duplicate callbacks do not extend',()=>fixture(async f=>{
  const o=await f.service.checkout(user,org,'BUSINESS');
@@ -103,4 +110,31 @@ test('stale concurrent settlement does not overwrite confirmed state',()=>fixtur
  f.status('CONFIRMED');await f.service.callback(headers,ref);
  const result=f.repo.settle(o.id,ref,'DISPUTED',before.revision);
  assert.equal(result.stale,true);assert.equal(f.repo.byId(o.id).status,'CONFIRMED');
+}));
+
+test('paid and refunded billing state remains consistent through SQLite reopen',()=>fixture(async f=>{
+ const order=await f.service.checkout(user,org,'BUSINESS');
+ await f.reopen();
+ assert.equal(f.repo.byId(order.id).status,'PENDING');
+ assert.equal((await f.service.checkout(user,org,'BUSINESS')).id,order.id);
+ assert.equal(f.counts().checkouts,1);
+ f.status('CONFIRMED');
+ await f.service.callback(headers,ref);
+ const confirmed=f.repo.byId(order.id);
+ await f.reopen();
+ assert.deepEqual(f.repo.byId(order.id),confirmed);
+ assert.equal(activeEntitlement(f.db,org).tier,'BUSINESS');
+ await f.service.callback(headers,ref);
+ assert.deepEqual(f.repo.byId(order.id),confirmed);
+ f.status('REFUNDED');
+ await f.service.callback(headers,ref);
+ const refunded=f.repo.byId(order.id);
+ await f.reopen();
+ assert.deepEqual(f.repo.byId(order.id),refunded);
+ assert.equal(refunded.status,'REFUNDED');
+ assert.equal(activeEntitlement(f.db,org).tier,'FREE');
+ const actions=f.db.prepare('SELECT action FROM audit_events WHERE object_id=? ORDER BY id').all(order.id).map(row=>row.action);
+ assert.equal(actions.filter(action=>action==='billing_confirmed').length,1);
+ assert.equal(actions.filter(action=>action==='billing_refunded').length,1);
+ assert.equal(f.counts().checkouts,1);
 }));

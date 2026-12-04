@@ -12,6 +12,7 @@
     "audit:links": "node scripts/audit-static-links.mjs",
     "prepare:yandex": "npm run build:showcase && npm run audit:yandex && npm run audit:links && npm run audit:preview-seo",
     "audit:headers": "node scripts/security-headers.mjs --check",
+    "check:billing-readiness": "node scripts/check-billing-readiness.mjs",
     "check:ydb": "node scripts/check-ydb.mjs",
     "audit:accessibility": "node scripts/audit-static-accessibility.mjs",
     "smoke:http": "node scripts/smoke-static-http.mjs",

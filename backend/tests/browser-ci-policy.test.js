@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const workflow=readFileSync(new URL('../.github/workflows/browser-smoke.yml',import.meta.url),'utf8');
+const workflow=readFileSync(new URL('../../.github/workflows/sellerguard-browser-smoke.yml',import.meta.url),'utf8');
 test('browser CI runs on pull requests and has read-only permissions',()=>{
  assert.match(workflow,/pull_request:/);
  assert.match(workflow,/permissions:\s*\n\s*contents: read/);

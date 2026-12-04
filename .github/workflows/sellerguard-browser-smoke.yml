@@ -1,0 +1,43 @@
+name: SellerGuard browser smoke
+on:
+  push:
+    branches: [sellerguard-backend-platega, 'dot/sellerguard-billing-*']
+    paths: ['backend/**', '.github/workflows/sellerguard-browser-smoke.yml']
+  pull_request:
+    branches: [sellerguard-backend-platega]
+    paths: ['backend/**', '.github/workflows/sellerguard-browser-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    container: node:22-bookworm
+    timeout-minutes: 18
+    defaults:
+      run:
+        shell: bash
+        working-directory: backend
+    env:
+      CHROMIUM_BIN: /usr/bin/chromium
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test
+      - run: npm run prepare:yandex
+      - run: npm run audit:accessibility
+      - run: npm run smoke:http
+      - name: Install Chromium from Debian repositories
+        run: |
+          apt-get update
+          apt-get install -y chromium
+          test -x "$CHROMIUM_BIN"
+      - name: Render showcase pages
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=10s 180s npm run e2e:browser 2>&1 | tee browser-e2e.log
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: sellerguard-browser-smoke-log
+          path: backend/browser-e2e.log
+          if-no-files-found: ignore
