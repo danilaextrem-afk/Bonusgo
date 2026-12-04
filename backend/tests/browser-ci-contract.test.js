@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-const workflow = await readFile(new URL('../.github/workflows/browser-smoke.yml', import.meta.url), 'utf8');
+const workflow = await readFile(new URL('../../.github/workflows/sellerguard-browser-smoke.yml', import.meta.url), 'utf8');
 test('browser smoke runs on push and PR with read-only permissions', () => {
  assert.match(workflow, /push:/);
  assert.match(workflow, /pull_request:/);
