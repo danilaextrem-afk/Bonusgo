@@ -5,7 +5,7 @@ vi.mock("@/server/audit", () => ({ audit: vi.fn(async () => {}) }));
 vi.mock("@/server/loyalty/service", () => ({ confirmReferral: vi.fn(async () => {}) }));
 
 import { db, schema } from "@/server/db";
-import { createPaymentOrder } from "@/server/payments/service";
+import { createPaymentOrder, getPaymentDiagnostics } from "@/server/payments/service";
 import { POST as callback } from "@/app/api/payments/platega/callback/route";
 
 const clean = () => db.execute(sql`TRUNCATE payment_events, payments, subscriptions, companies RESTART IDENTITY CASCADE`);
@@ -109,6 +109,19 @@ describe("Platega", () => {
     expect(after.plan).toBe("PRO");
     expect(await db.select().from(schema.paymentEvents)).toHaveLength(1);
     expect(fetchMock.mock.calls[1][0]).toBe(`https://app.platega.io/transaction/${p.providerRef}`);
+  });
+
+  it("counts only paid non-test Platega orders with a verified paid event", async () => {
+    const { c, p } = await checkout();
+    expect((await getPaymentDiagnostics()).platega.confirmedLivePayments).toBe(0);
+    fetchMock.mockImplementation(async () => json({ id: p.providerRef, status: "CONFIRMED", paymentDetails: { amount: 990, currency: "RUB" } }));
+    await cb({ id: p.providerRef, status: "CONFIRMED" });
+    expect((await getPaymentDiagnostics()).platega.confirmedLivePayments).toBe(1);
+    const [unverified] = await db.insert(schema.payments).values({ companyId: c.id, provider: "platega", plan: "PRO", amountMinor: 99000, currency: "RUB", status: "PAID", testMode: false }).returning();
+    await db.insert(schema.paymentEvents).values({ provider: "platega", eventKey: "unverified-test", paymentId: unverified.id, kind: "paid", verified: false, payload: {} });
+    expect((await getPaymentDiagnostics()).platega.confirmedLivePayments).toBe(1);
+    await db.update(schema.payments).set({ testMode: true }).where(eq(schema.payments.id, p.id));
+    expect((await getPaymentDiagnostics()).platega.confirmedLivePayments).toBe(0);
   });
 
   it("ignores a forged CONFIRMED callback when the API says the payment is still pending", async () => {

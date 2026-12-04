@@ -3,6 +3,7 @@ import { timingSafeEqual } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/server/db";
 import { PaymentError, appUrl, formatMajor, parseMinor, type PaymentProvider, type VerifiedNotification } from "./types";
+import { plategaReadiness } from "./platega-readiness";
 import { parsePlategaCheckoutResponse, parsePlategaCheckoutUrl } from "./platega-response";
 
 /**
@@ -17,17 +18,7 @@ const BASE = "https://app.platega.io";
 export const PLATEGA_MAX_MINOR = 10_000_00;
 const ALLOWED_METHODS = new Set([2]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const realSupport = () => {
-  const email = process.env.CONTACT_EMAIL?.trim() ?? "";
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && !email.endsWith(".example");
-};
-export const plategaLiveReady = () =>
-  plategaConfigured() &&
-  process.env.PLATEGA_LIVE_ENABLED === "true" &&
-  process.env.PAYMENTS_TEST_MODE !== "true" &&
-  process.env.DEMO_MODE === "false" &&
-  realSupport() &&
-  Boolean(process.env.OWNER_NAME?.trim() && process.env.OWNER_TAX_ID?.trim() && process.env.OWNER_ADDRESS?.trim());
+export const plategaLiveReady = () => plategaReadiness(process.env).ready;
 
 export const plategaConfigured = () => Boolean(process.env.PLATEGA_MERCHANT_ID && process.env.PLATEGA_SECRET);
 

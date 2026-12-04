@@ -7,6 +7,7 @@ import { confirmReferral } from "@/server/loyalty/service";
 import { PROVIDERS, providerFor } from "./registry";
 import { issueSbpReceipt as issuePaymentReceipt } from "./sbp";
 import { PLATEGA_MAX_MINOR } from "./platega";
+import { plategaReadiness } from "./platega-readiness";
 import { PaymentError, testModeOn, testPaymentsMayActivate, type ProviderId, type VerifiedNotification } from "./types";
 
 export type PaidPlan = "PRO" | "TOP";
@@ -176,7 +177,7 @@ export async function expireSubscriptions(now = new Date()) {
 
 export async function getPaymentDiagnostics() {
   const since = new Date(Date.now() - 30 * 86400_000);
-  const [byStatus, events, failures] = await Promise.all([
+  const [byStatus, events, failures, confirmedPlatega] = await Promise.all([
     db.select({ status: schema.payments.status, n: count() }).from(schema.payments).groupBy(schema.payments.status),
     db
       .select({ id: schema.paymentEvents.id, provider: schema.paymentEvents.provider, eventKey: schema.paymentEvents.eventKey, kind: schema.paymentEvents.kind, verified: schema.paymentEvents.verified, receivedAt: schema.paymentEvents.receivedAt })
@@ -184,6 +185,10 @@ export async function getPaymentDiagnostics() {
       .orderBy(desc(schema.paymentEvents.receivedAt))
       .limit(20),
     db.select({ n: count() }).from(schema.payments).where(and(eq(schema.payments.status, "FAILED"), gt(schema.payments.createdAt, since))),
+    db.select({ n: count() })
+      .from(schema.payments)
+      .where(and(eq(schema.payments.provider, "platega"), eq(schema.payments.testMode, false), eq(schema.payments.status, "PAID"),
+        sql`exists (select 1 from ${schema.paymentEvents} where ${schema.paymentEvents.paymentId} = ${schema.payments.id} and ${schema.paymentEvents.provider} = 'platega' and ${schema.paymentEvents.verified} = true and ${schema.paymentEvents.kind} = 'paid')`)),
   ]);
   const countries = {} as Record<CountryCode, { provider: string; configured: boolean; live: boolean; testMode: boolean }>;
   for (const c of ["RU", "BY"] as CountryCode[]) {
@@ -192,6 +197,7 @@ export async function getPaymentDiagnostics() {
   }
   return {
     countries,
+    platega: { ...plategaReadiness(process.env), confirmedLivePayments: Number(confirmedPlatega[0]?.n ?? 0) },
     countsByStatus: Object.fromEntries(byStatus.map((r) => [r.status, Number(r.n)])),
     lastEvents: events,
     failures30d: Number(failures[0]?.n ?? 0),
