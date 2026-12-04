@@ -28,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ country: stri
               <a href={`mailto:${email}`} className="inline-flex min-h-10 items-center text-lg font-semibold text-neon hover:underline">{email}</a>
             </div>
           </div>
-          <p className="mt-5 text-sm leading-relaxed text-muted">Мы работаем онлайн и не принимаем посетителей в офисе. Реквизиты владельца сервиса указаны в документах: <a className="text-neon hover:underline" href={`/${c}/usloviya`}>условия использования</a>.</p>
+          <p className="mt-5 text-sm leading-relaxed text-muted">Мы работаем онлайн и не принимаем посетителей в офисе. Условия работы сервиса указаны в документе: <a className="text-neon hover:underline" href={`/${c}/usloviya`}>пользовательское соглашение</a>.</p>
         </div>
       </Section>
     </>

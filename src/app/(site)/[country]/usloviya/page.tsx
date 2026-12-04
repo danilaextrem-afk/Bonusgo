@@ -7,13 +7,13 @@ import { renderMarkdown } from "@/components/site/markdown";
 import { parseCountry } from "@/components/site/site-data";
 import { buildMetadata } from "@/lib/seo";
 
-const TITLE = "Условия использования";
+const TITLE = "Пользовательское соглашение";
 
 export async function generateMetadata({ params }: { params: Promise<{ country: string }> }): Promise<Metadata> {
   const c = parseCountry((await params).country);
   if (!c) return {};
   const doc = await loadLegal("terms", c);
-  return buildMetadata({ country: c, path: "/usloviya", title: TITLE, description: "Условия использования сервиса QRonus: права и обязанности сторон, тарифы, ответственность.", noindex: !doc });
+  return buildMetadata({ country: c, path: "/usloviya", title: TITLE, description: "Пользовательское соглашение сервиса QRonus: права и обязанности сторон, тарифы, ответственность.", noindex: !doc });
 }
 
 export default async function Page({ params }: { params: Promise<{ country: string }> }) {

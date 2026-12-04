@@ -28,7 +28,7 @@ export function planPrice(cp: CP, plan: Exclude<PlanId, "FREE">): string {
 }
 
 export function contactEmail(): string {
-  return process.env.CONTACT_EMAIL || "hello@qronus.example";
+  return process.env.CONTACT_EMAIL || "lucaeach@gmail.com";
 }
 
 export const LAST_SITE_UPDATE = "2026-11-18";

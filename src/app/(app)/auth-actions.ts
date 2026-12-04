@@ -24,7 +24,7 @@ const registerSchema = z.object({
   name: z.string().optional().transform(optText(80)),
   country: z.enum(["RU", "BY"], { message: "Выберите страну" }),
   role: z.enum(["business", "customer"]).catch("customer"),
-  acceptTerms: z.string().optional().refine((v) => v === "on", { message: "Нужно принять Условия использования" }),
+  acceptTerms: z.string().optional().refine((v) => v === "on", { message: "Нужно принять Пользовательское соглашение" }),
   acceptPd: z.string().optional().refine((v) => v === "on", { message: "Нужно дать согласие на обработку персональных данных" }),
   ref: z.string().optional().transform((v) => (v && /^[\w-]{4,64}$/.test(v) ? v : undefined)),
   invite: z.string().optional().transform((v) => (v && /^[\w-]{4,64}$/.test(v) ? v : undefined)),

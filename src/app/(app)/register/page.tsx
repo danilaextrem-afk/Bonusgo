@@ -65,7 +65,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
           </Field>
           <label className="flex items-start gap-3 text-sm">
             <input type="checkbox" name="acceptTerms" required className="mt-1 h-4 w-4 accent-[#39ff88]" />
-            <span>Я принимаю <Link href={`${legal}/usloviya`} className="text-neon underline underline-offset-4" target="_blank">Условия использования</Link></span>
+            <span>Я принимаю <Link href={`${legal}/usloviya`} className="text-neon underline underline-offset-4" target="_blank">Пользовательское соглашение</Link></span>
           </label>
           <label className="flex items-start gap-3 text-sm">
             <input type="checkbox" name="acceptPd" required className="mt-1 h-4 w-4 accent-[#39ff88]" />
