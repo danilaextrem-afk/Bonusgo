@@ -21,6 +21,9 @@ type Card = typeof schema.cards.$inferSelect;
 type Tx = typeof schema.transactions.$inferSelect;
 type DbTx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
+const TOP_TRIAL_MS = 7 * 24 * 60 * 60 * 1000;
+// New registrations from the campaign start (Moscow time), one per account.
+const TOP_TRIAL_START = new Date("2026-12-04T00:00:00+03:00");
 const CUSTOMER_TOKEN_TTL_MS = 5 * 60 * 1000;
 const sha256 = (v: string) => createHash("sha256").update(v).digest("hex");
 
@@ -64,6 +67,16 @@ export async function createCompany(
   if (taxId && !/^\d{9,12}$/.test(taxId)) throw new AppError("VALIDATION", `${COUNTRY[i.country].taxIdLabel}: только цифры (9–12).`);
 
   const company = await db.transaction(async (tx) => {
+    // Serialize account-level eligibility checks, including concurrent company creations.
+    const [owner] = await tx.select({ createdAt: schema.users.createdAt, deletedAt: schema.users.deletedAt })
+      .from(schema.users).where(eq(schema.users.id, userId)).for("update");
+    if (!owner || owner.deletedAt) throw new ForbiddenError("Аккаунт недоступен.");
+    const previousOwner = await tx.select({ id: schema.memberships.id }).from(schema.memberships)
+      .where(and(eq(schema.memberships.userId, userId), eq(schema.memberships.role, "OWNER"))).limit(1);
+    const previousTrial = await tx.select({ id: schema.auditLogs.id }).from(schema.auditLogs)
+      .where(and(eq(schema.auditLogs.actorUserId, userId), eq(schema.auditLogs.action, "billing.top_trial_granted"))).limit(1);
+    const grantTrial = owner.createdAt >= TOP_TRIAL_START && !previousOwner.length && !previousTrial.length;
+    const trialExpiresAt = grantTrial ? new Date(Date.now() + TOP_TRIAL_MS) : null;
     let referrer: Company | undefined;
     const code = i.referralCode?.trim();
     if (code && code.length <= 64) {
@@ -77,9 +90,12 @@ export async function createCompany(
     }
     const [c] = await tx
       .insert(schema.companies)
-      .values({ name, country: i.country, currency: COUNTRY[i.country].currency, legalName: legalName ?? null, taxId: taxId ?? null, referredById: referrer?.id ?? null })
+      .values({ name, country: i.country, currency: COUNTRY[i.country].currency, legalName: legalName ?? null, taxId: taxId ?? null, referredById: referrer?.id ?? null, plan: grantTrial ? "TOP" : "FREE", planExpiresAt: trialExpiresAt })
       .returning();
     await tx.insert(schema.memberships).values({ userId, companyId: c.id, role: "OWNER" });
+    if (grantTrial && trialExpiresAt) await tx.insert(schema.auditLogs).values({
+      actorUserId: userId, companyId: c.id, action: "billing.top_trial_granted", meta: { expiresAt: trialExpiresAt.toISOString() },
+    });
     if (referrer) await tx.insert(schema.referrals).values({ referrerCompanyId: referrer.id, referredCompanyId: c.id });
     return c;
   });
@@ -683,8 +699,8 @@ export async function getPlatformStats() {
   const d7 = new Date(now - 7 * 86400_000);
   const d30 = new Date(now - 30 * 86400_000);
   const nowD = new Date(now);
-  const [comps, venuesR, programsR, cardsR, failsR, funnelR, organicR, recentErrors] = await Promise.all([
-    db.select({ country: schema.companies.country, plan: schema.companies.plan, planExpiresAt: schema.companies.planExpiresAt, createdAt: schema.companies.createdAt })
+  const [comps, venuesR, programsR, cardsR, failsR, funnelR, organicR, recentErrors, trialRows] = await Promise.all([
+    db.select({ id: schema.companies.id, country: schema.companies.country, plan: schema.companies.plan, planExpiresAt: schema.companies.planExpiresAt, createdAt: schema.companies.createdAt })
       .from(schema.companies).where(isNull(schema.companies.deletedAt)),
     db.select({ country: schema.companies.country, n: count() }).from(schema.venues).innerJoin(schema.companies, eq(schema.companies.id, schema.venues.companyId)).where(isNull(schema.companies.deletedAt)).groupBy(schema.companies.country),
     db.select({ country: schema.companies.country, n: count() }).from(schema.programs).innerJoin(schema.companies, eq(schema.companies.id, schema.programs.companyId)).where(isNull(schema.companies.deletedAt)).groupBy(schema.companies.country),
@@ -694,12 +710,15 @@ export async function getPlatformStats() {
     db.select({ type: schema.analyticsEvents.type, n: count() }).from(schema.analyticsEvents).where(gte(schema.analyticsEvents.createdAt, d30)).groupBy(schema.analyticsEvents.type),
     db.select({ n: count() }).from(schema.analyticsEvents).where(and(eq(schema.analyticsEvents.type, "page_view"), eq(schema.analyticsEvents.source, "organic"), gte(schema.analyticsEvents.createdAt, d30))),
     db.select().from(schema.auditLogs).where(like(schema.auditLogs.action, "error.%")).orderBy(desc(schema.auditLogs.createdAt)).limit(20),
+    db.select({ companyId: schema.auditLogs.companyId, meta: schema.auditLogs.meta }).from(schema.auditLogs)
+      .where(and(eq(schema.auditLogs.action, "billing.top_trial_granted"), gte(schema.auditLogs.createdAt, d7))),
   ]);
+  const trialExpiry = new Map(trialRows.map((r) => [r.companyId, (r.meta as { expiresAt?: string } | null)?.expiresAt]));
   void nowD;
   const pick = (rows: { country: string; n: number }[], c: CountryCode) => Number(rows.find((r) => r.country === c)?.n ?? 0);
   const block = (c: CountryCode): CountryStats => {
     const cs = comps.filter((x) => x.country === c);
-    const paid = cs.filter((x) => effectivePlan(x) !== "FREE");
+    const paid = cs.filter((x) => effectivePlan(x) !== "FREE" && !(x.plan === "TOP" && x.planExpiresAt && trialExpiry.get(x.id) === x.planExpiresAt.toISOString()));
     const cur = COUNTRY[c].currency;
     const mrr = paid.reduce((s, x) => s + PLAN_PRICES[c][effectivePlan(x) as "PRO" | "TOP"], 0);
     return {

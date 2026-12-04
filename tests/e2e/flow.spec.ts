@@ -1,4 +1,5 @@
 import { test, expect, type Page, type Browser } from "@playwright/test";
+import { Client } from "pg";
 
 const PASSWORD = "Passw0rd!test";
 
@@ -89,7 +90,29 @@ test("core user journey", async ({ browser, baseURL }, testInfo) => {
   await cp.getByRole("link", { name: "Начать с первой страницы" }).click();
   await expect(cp.getByText("Начисление", { exact: true })).toBeVisible();
 
-  // 5. FREE gating
+  // 5. New business gets TOP and can use the paid features before expiry.
+  await bp.goto("/app/billing");
+  await expect(bp.getByText("Сейчас: TOP", { exact: false })).toBeVisible();
+  await expect(bp.getByText(/Пробный доступ TOP.*7 дней/)).toBeVisible();
+  const companyId = await bp.locator('input[name="companyId"]').first().inputValue();
+  expect(companyId.length).toBeGreaterThan(5);
+
+  // Simulate time passing using only the explicitly local test database.
+  const testUrl = new URL(process.env.DATABASE_URL_TEST ?? "");
+  expect(["localhost", "127.0.0.1", "[::1]"]).toContain(testUrl.hostname);
+  expect(testUrl.pathname).toBe("/qronus_test");
+  expect(process.env.DATABASE_URL).toBe(process.env.DATABASE_URL_TEST);
+  const client = new Client({ connectionString: testUrl.toString() });
+  await client.connect();
+  try {
+    const expired = await client.query(
+      "UPDATE companies SET plan_expires_at = now() - interval '1 second' WHERE id = $1 AND plan = 'TOP'",
+      [companyId],
+    );
+    expect(expired.rowCount).toBe(1);
+  } finally { await client.end(); }
+
+  // FREE gating applies when the trial expires.
   await bp.goto("/app/programs");
   await expect(bp.getByText("Достигнут лимит программ")).toBeVisible();
   await expect(bp.getByRole("link", { name: "Улучшить тариф" }).first()).toBeVisible();
@@ -97,8 +120,6 @@ test("core user journey", async ({ browser, baseURL }, testInfo) => {
   await expect(bp.getByText("Сейчас: Бесплатный", { exact: false })).toBeVisible();
 
   // 6. Billing via mock provider (only when the server runs without manual SBP)
-  const companyId = await bp.locator('input[name="companyId"]').first().inputValue();
-  expect(companyId.length).toBeGreaterThan(5);
   if (!process.env.SBP_PHONE) {
     const proForm = bp.locator("form", { has: bp.locator('input[name="plan"][value="PRO"]') });
     await proForm.locator('input[name="months"][value="1"]').check({ force: true });
