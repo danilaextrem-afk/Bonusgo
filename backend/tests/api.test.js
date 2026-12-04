@@ -1,6 +1,6 @@
 import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,rm} from 'node:fs/promises';
+import {mkdtemp,rm,readFile} from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {exportXLSX,parseXLSX} from '../src/xlsx.js';
@@ -18,7 +18,7 @@ const call=async(route,options={},cookie='')=>{
 let cookie1='',cookie2='',org1='',org2='',reportId='';
 const signup=async(email)=>{let r=await call('/api/auth/register',{method:'POST',body:JSON.stringify({email,password:'P@ssw0rd_for_test_2026!'})});assert.equal(r.status,201);r=await call('/api/auth/login',{method:'POST',body:JSON.stringify({email,password:'P@ssw0rd_for_test_2026!'})});assert.equal(r.status,200);return r.headers.get('set-cookie').split(';')[0]};
 test('public pages have distinct SEO titles and valid sitemap',async()=>{
- const health=await call('/health');assert.equal(health.body.version,'1.71.0-beta.1');
+ const health=await call('/health');assert.equal(health.body.version,JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version);
  const titles=[];for(const page of ['/for-wildberries','/for-ozon','/ru','/by','/tools/margin']){const r=await call(page);assert.equal(r.status,200);const html=Buffer.from(r.body).toString();assert.match(html,/<link rel="canonical"/);titles.push(html.match(/<title>([^<]+)/)[1])}
  assert.equal(new Set(titles).size,titles.length);
  const home=await call('/');assert.ok(Buffer.from(home.body).toString().includes('rel="canonical" href="http://localhost:3000/"'));

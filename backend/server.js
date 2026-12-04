@@ -30,7 +30,7 @@ const PUBLIC_URL=(process.env.PUBLIC_URL||`http://localhost:${PORT}`).replace(/\
 // Safe public launch mode: only synthetic demo and editorial pages; NO registration, uploads or private data.
 // Fail closed on production: publicly display synthetic data until an explicit private-beta opt-in.
 const SHOWCASE_ONLY=process.env.SHOWCASE_ONLY==='1'||(process.env.NODE_ENV==='production'&&process.env.ENABLE_PRIVATE_BETA!=='1');
-const APP_VERSION='1.80.0-beta.1';
+const APP_VERSION=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version;
 const contentTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.csv':'text/csv; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8'};
 const send=(res,status,data,headers={})=>{res.writeHead(status,{'content-type':'application/json; charset=utf-8','x-content-type-options':'nosniff',...headers});res.end(JSON.stringify(data));};
 const err=(status,message)=>Object.assign(new Error(message),{status});
