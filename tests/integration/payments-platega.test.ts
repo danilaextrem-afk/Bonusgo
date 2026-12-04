@@ -50,7 +50,7 @@ const cb = (body: unknown, h: Record<string, string> = { "X-MerchantId": MID, "X
 
 async function checkout() {
   const c = await company();
-  fetchMock.mockResolvedValueOnce(json({ transactionId: TRANSACTION_ID, redirect: "https://pay.platega.io/?qrsbp=1", status: "PENDING" }));
+  fetchMock.mockResolvedValueOnce(json({ transactionId: TRANSACTION_ID, redirect: "https://checkout.dynamic.example.com/?qrsbp=1", status: "PENDING" }));
   const o = await createPaymentOrder(c.id, "PRO", 1, PAYER);
   const [p] = await db.select().from(schema.payments).where(eq(schema.payments.id, o.paymentId));
   return { c, o, p };
@@ -59,10 +59,11 @@ async function checkout() {
 describe("Platega", () => {
   it("creates an SBP transaction with provider-generated UUID, buyer email and return URLs", async () => {
     const { o, p } = await checkout();
-    expect(o.redirectUrl).toBe("https://pay.platega.io/?qrsbp=1");
+    expect(o.redirectUrl).toBe("https://checkout.dynamic.example.com/?qrsbp=1");
     expect(p).toMatchObject({ provider: "platega", amountMinor: 990_00, testMode: false });
     const [url, init] = fetchMock.mock.calls[0];
-    expect(url).toBe("https://app.platega.io/transaction/process");
+    expect(url).toBe("https://api.eu.payplatform.cc/transaction/process");
+    expect(init.redirect).toBe("error");
     expect(init.headers).toMatchObject({ "X-MerchantId": MID, "X-Secret": SECRET });
     const body = JSON.parse(init.body);
     expect(body).toMatchObject({ paymentMethod: 2, paymentDetails: { amount: 990, currency: "RUB" }, return: "https://qronus.example/app/billing?status=success", metadata: { userId: PAYER.id, user_email: PAYER.email } });
@@ -108,7 +109,8 @@ describe("Platega", () => {
     const [after] = await db.select().from(schema.companies).where(eq(schema.companies.id, c.id));
     expect(after.plan).toBe("PRO");
     expect(await db.select().from(schema.paymentEvents)).toHaveLength(1);
-    expect(fetchMock.mock.calls[1][0]).toBe(`https://app.platega.io/transaction/${p.providerRef}`);
+    expect(fetchMock.mock.calls[1][0]).toBe(`https://api.eu.payplatform.cc/transaction/${p.providerRef}`);
+    expect(fetchMock.mock.calls[1][1].redirect).toBe("error");
   });
 
   it("counts only paid non-test Platega orders with a verified paid event", async () => {

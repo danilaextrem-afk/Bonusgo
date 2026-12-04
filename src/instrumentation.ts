@@ -15,7 +15,7 @@ export async function register() {
   }
 
   try {
-    const response = await fetch("https://app.platega.io/balance/all", {
+    const response = await fetch("https://api.eu.payplatform.cc/balance/all", {
       method: "GET",
       headers: { accept: "application/json", "X-MerchantId": merchant, "X-Secret": secret },
       redirect: "error",

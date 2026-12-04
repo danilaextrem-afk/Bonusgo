@@ -13,12 +13,13 @@ export function parsePlategaCheckoutResponse(text: string): { transactionId?: st
   }
 }
 
-/** Only accept the official HTTPS checkout origin; never forward users to arbitrary URLs. */
+/** Validate the HTTPS redirect supplied by the fixed, authenticated Platega API. The provider now assigns dynamic payment-form domains; never use client-supplied URLs here. */
 export function parsePlategaCheckoutUrl(value: string | undefined): string | null {
   if (!value) return null;
   try {
     const url = new URL(value);
-    if (url.protocol !== "https:" || url.hostname !== "pay.platega.io" ||
+    if (url.protocol !== "https:" || ! /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*$/i.test(url.hostname) ||
+        /\.(?:localhost|local|internal|test|invalid|example)$/i.test(url.hostname) ||
         url.port !== "" || url.username !== "" || url.password !== "") return null;
     return url.href;
   } catch {
