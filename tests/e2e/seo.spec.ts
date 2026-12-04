@@ -73,5 +73,8 @@ test("public legal pages have no editorial draft banner", async ({ page }) => {
     await expect(page.locator("main")).not.toContainText(/Черновик\.\s*Требует проверки юристом/i);
   }
   await page.goto("/ru/politika-konfidencialnosti");
-  await expect(page.locator("main")).toContainText("Демонстрационный режим");
+  await expect(page.locator("main")).toContainText("Контактная информация Администрации: lucaeach@gmail.com");
+  await page.goto("/ru/usloviya");
+  await expect(page.locator("main")).toContainText("Пользовательское соглашение");
+  await expect(page.locator("main")).toContainText("lucaeach@gmail.com");
 });
